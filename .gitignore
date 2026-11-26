@@ -1,0 +1,11 @@
+node_modules/
+.astro/
+build/
+dist/
+test-results/
+.env*
+!.env.example
+.dev.vars*
+.agents/
+.taste-skill/
+.hallmark/

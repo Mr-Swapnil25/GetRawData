@@ -1,0 +1,49 @@
+---
+import { pressingPose } from "../lib/pressing-pose.mjs";
+const pose = pressingPose(1);
+---
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="A garment worker presses a shirt from its collar toward the hem.">
+  <defs>
+    <pattern id="press-twill" width="5" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(27)">
+      <rect width="5" height="6" fill="#c2d1c2"/><path d="M1 0v6m2-6v6" stroke="#527670" stroke-width=".55"/>
+    </pattern>
+    <pattern id="press-wood" width="9" height="5" patternUnits="userSpaceOnUse">
+      <path d="M0 2q3-1 9 0" fill="none" stroke="#537a72" stroke-width=".55"/>
+    </pattern>
+  </defs>
+  <g stroke="#225552" stroke-width="1.65" fill="#f4efe3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Hair tied back, profile looking down at the board. -->
+    <path d="M243 109q-21 7-25-9-2-17 17-18 3-34 34-39 34-6 48 24 10 22-8 45l-32 24z" fill="url(#press-twill)"/>
+    <path d="M251 108q4-19 17-25 18-6 30-22 0 14 12 25l-1 12 6 10-7 3q-3 19-16 21l-6 20-31-16 8-18z"/>
+    <path d="M258 100q-10-8-10 3 0 10 9 12m42-19 8 2m-7 3 5 2m-5 13 7-1m-41 11 17 7M233 86q11-22 34-28m-28 32q10-16 23-21m-36 27 8-5" fill="none" stroke-width="1"/>
+    <circle cx="252" cy="114" r="2.6" fill="#63877c"/>
+    <path d="M254 133q13 12 31 14l24 3q23 12 32 36l19 66-135 1 5-79q1-28 24-41z" fill="url(#press-twill)"/>
+    <path d="m255 134 12 23 15-10 12 11 6-10m-39 19-8 62m43-69 17 71m-45-69 9 8m-13 13 10 4" fill="none" stroke-width="1"/>
+    <!-- Fixed far arm and hand holding the edge, in front of the shirt below. -->
+    <path d="M316 163q15 1 22 21l30 39 72 45-9 16-91-46q-8-4-12-11l-26-40z"/>
+    <path d="m314 156 14 6 21 34-28 17-17-29q-8-19 10-28z" fill="url(#press-twill)"/>
+    <path d="m64 290 130-70 379 77-111 82z" fill="#e6e3d5"/>
+    <path d="m64 290 398 89 111-82v8l-111 83-398-89z" fill="url(#press-wood)"/>
+    <path d="m96 306 9 39m334 37-2 19m111-84-1 29" fill="none" stroke-width="3"/>
+    <!-- Shirt laid lengthwise across the board. -->
+    <path d="m226 242 37-13 29 7 30 1 29-7 23 24-27 10 153 27-38 63-173-39-20 22-43-23 13-26-27-11z"/>
+    <path d="m250 243 15-10 27 6 10 11-19 11-12-12-14 5z" fill="#dde5d8"/>
+    <path d="m284 259 180 43m-185-38 182 43m-8 38 36-52M233 308l31 16m73-77 21 11m-4 31 19 9m-43 3 18 8" fill="none" stroke-width=".85"/>
+    <g fill="#537a72" stroke="none"><circle cx="322" cy="271" r="1.8"/><circle cx="361" cy="280" r="1.8"/><circle cx="400" cy="289" r="1.8"/></g>
+    <path d="m430 267 12 2 22 6 16 4q5 3 0 5l-21-4 22 8q3 4-3 4l-24-8 18 9q2 4-3 4l-29-12-9-3z"/>
+    <g data-upper transform={pose.upper}>
+      <path d="M-6-12Q2-23 24-18L96-11Q110-8 107 3T94 12L17 17Q-8 18-6-12Z"/>
+      <path d="M-8-12Q-4-25 19-22L54-17 51 16 13 20Q-12 20-8-12Z" fill="url(#press-twill)"/><path d="m47-15-2 28m-29-29 10 5" fill="none"/>
+    </g>
+    <g data-lower transform={pose.lower}>
+      <path d="M-6-9Q6-15 29-12L103-6 113-4 112 6 97 7 32 13Q2 18-7 8T-6-9Z"/>
+      <path d="M15 9q26 1 57-5" fill="none" stroke-width=".8"/>
+    </g>
+    <g data-grip transform={pose.grip}>
+      <path d="M-9 20Q-6 4 9 4h19q14 0 17 19l10 5-2 5h-70q-3-7 8-13z" fill="url(#press-twill)"/>
+      <path d="M-1 16q3-10 13-10h12q8 0 11 10z"/><path d="m-17 28 71 0-1 5-70 0z" fill="#67877e"/>
+      <path d="M-8-5q9-7 18-3l14 5q5 2 5 6v7q-2 4-5 0l-1-7-1 8q-2 4-5 0l-1-8-1 7q-2 4-5 0l-1-7-5 4q-5 4-10-2z"/>
+      <path d="m-4-1 6 1m9-5 6 2" fill="none" stroke-width=".8"/>
+    </g>
+  </g>
+</svg>

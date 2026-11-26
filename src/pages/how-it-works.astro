@@ -1,0 +1,87 @@
+---
+import Base from "../layouts/Base.astro";
+import Intro from "../components/PageIntro.astro";
+import { protocol } from "../content/site";
+---
+
+<Base
+  title="Methodology"
+  description="The proposed eight-step collection and processing protocol, from site agreement to dataset packaging."
+>
+  <Intro
+    title="The collection method."
+    section="Methodology"
+    description="A proposed field protocol for collecting first-person video and preparing it for AI research. Each step is designed and awaits validation in a pilot."
+  />
+  <div class="band">
+    <div class="wrap section editorial">
+      <aside>
+        <span class="index">
+          <i></i> Field protocol
+        </span>
+        <h2>
+          Before, during
+          <br />
+          and after capture.
+        </h2>
+        <a class="text-link" href="/trust/">
+          Data responsibility
+        </a>
+      </aside>
+      <ol class="protocol">
+        {protocol.map(([title, summary], i) => (
+          <li>
+            <span class="mono">{String(i + 1).padStart(2, "0")}</span>
+            <div>
+              <h3>{title}</h3>
+              <p>{summary}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+  <section class="wrap section editorial" id="sample-annotation">
+    <div>
+      <span class="index">
+        <i></i> Illustrative annotation
+      </span>
+      <h2>One action, labelled.</h2>
+      <p>
+        A constructed example for the collar shown in Capture Studies. The times
+        are illustrative. No real recording is associated with this label.
+      </p>
+    </div>
+    <div>
+      <dl class="policy-grid">
+        <div>
+          <dt>Action</dt>
+          <dd>Align collar with shaft</dd>
+        </div>
+        <div>
+          <dt>Objects</dt>
+          <dd>Hex collar, shaft</dd>
+        </div>
+        <div>
+          <dt>Example interval</dt>
+          <dd>00:02.0 to 00:04.5</dd>
+        </div>
+        <div>
+          <dt>Review cue</dt>
+          <dd>
+            Both hands and the shaft opening should be visible at first contact.
+          </dd>
+        </div>
+      </dl>
+      <a class="text-link" href="/sample-annotation.json" download>
+        Download example JSON
+      </a>
+    </div>
+  </section>
+  <div class="wrap closing">
+    <h2>Scope your dataset.</h2>
+    <a class="btn primary" href="/for-ai-robotics/#enquiry">
+      Discuss a dataset
+    </a>
+  </div>
+</Base>

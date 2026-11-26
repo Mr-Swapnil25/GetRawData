@@ -1,0 +1,182 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import Study from "../components/Study.astro";
+import { stages, industries } from "../content/site";
+---
+
+<Base
+  title="First-person industrial data"
+  description="Explore first-person industrial data collection, annotation and review for AI and robotics projects in West Bengal, India."
+>
+  <section class="wrap hero">
+    <div class="hero-copy">
+      <div class="field-tag">
+        Industrial field notebook
+      </div>
+      <h1>
+        Human work,
+        <br />
+        <em>seen firsthand.</em>
+      </h1>
+      <p>
+        We’re building first-person industrial datasets for AI and robotics. Explore how a worker’s view can become raw video or a dataset with labelled actions.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="/for-ai-robotics/#enquiry">
+          Discuss a dataset
+        </a>
+        <a class="btn outline" href="/how-it-works/">
+          <Icon name="book" size={17} /> Explore the method
+        </a>
+      </div>
+      <div class="origin">
+        <Icon name="pin" size={15} /> West Bengal, India
+      </div>
+    </div>
+    <Study />
+  </section>
+  <section class="band">
+    <div class="wrap section">
+      <div class="section-heading">
+        <div>
+          <span class="index">
+            <i></i> Methodology
+          </span>
+          <h2>From capture to dataset.</h2>
+        </div>
+        <a class="text-link" href="/how-it-works/">
+          View the full method
+        </a>
+      </div>
+      <p class="section-intro">
+        A proposed workflow for turning first-person observations into
+        structured training data.
+      </p>
+      <div class="process">
+        {stages.map((s, i) => (
+          <article>
+            <div class="card-top">
+              <Icon name={s.icon} size={29} />
+              <span class="mono">0{i + 1} / 04</span>
+            </div>
+            <h3>{s.name}</h3>
+            <p>{s.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="wrap section split">
+    <div>
+      <span class="index">
+        <i></i> Field settings
+      </span>
+      <h2>Where work happens.</h2>
+      <p>
+        Start with a specific task and a site willing to explore it. These
+        settings illustrate the kinds of briefs we can discuss.
+      </p>
+      <a class="text-link" href="/industries/">
+        Explore all industries
+      </a>
+    </div>
+    <div class="ruled">
+      {industries.slice(0, 3).map((s) => (
+        <a href={"/industries/#" + s.icon}>
+          <Icon name={s.icon} size={25} />
+          <span class="industry-entry">
+            <strong>{s.name}</strong>
+            <span class="expand"><span class="reveal-clip">
+              <span class="industry-study">
+                <svg viewBox="0 0 154 82" width="154" height="82" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+                  {s.icon === "assembly" ? (
+                    <g><path d="m19 46 12-8 14 6v16l-12 8-14-6z m0 0 14 6 12-8 m-12 8v16 M54 48l29-17 11 5v8L65 61l-11-5z m0 0 11 5 29-17 m-29 17v8"/><ellipse cx="108" cy="30" rx="12" ry="17" transform="rotate(-30 108 30)"/><ellipse cx="108" cy="30" rx="5" ry="8" transform="rotate(-30 108 30)"/><path d="m116 44 8-5c10-7-1-33-12-29l-11 5"/></g>
+                  ) : s.icon === "food" ? (
+                    <g><rect x="16" y="45" width="123" height="16" rx="8"/><circle cx="25" cy="53" r="4"/><circle cx="130" cy="53" r="4"/><path d="M36 53h82M33 61v8m86-8v8 M29 41c-9-7-5-20 3-18 5-4 11 3 9 11-2 8-7 11-12 7z m4-18 3-7 M62 40c-6-8-4-18 4-17 9-5 15 8 8 16-5 6-9 6-12 1z m6-17 3-7 M98 37l7-13 17 3 3 13z"/></g>
+                  ) : (
+                    <g><path d="m19 42 18-9 18 8v19l-18 9-18-8z m0 0 18 8 18-9 m-18 9v19 m15-33 18-9 18 8v19l-18 9-15-7 m-3-20 18 8 18-9 m-18 9v19 m15-33 18-9 18 8v19l-18 9-15-7 m-3-20 18 8 18-9 m-18 9v19 M23 73l104-29 M27 74v3m94-30v4"/></g>
+                  )}
+                </svg>
+                <span>{s.task}.</span>
+              </span>
+            </span></span>
+          </span>
+          <Icon name="right" size={15} />
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="dark">
+    <div class="wrap section split">
+      <div>
+        <Icon name="shield" size={32} />
+        <h2>Permission comes first.</h2>
+        <p>
+          Every proposed collection begins with site approval, participant
+          choice and clear boundaries on how footage may be used.
+        </p>
+        <a class="lightlink" href="/trust/">
+          Read our data responsibility approach
+        </a>
+      </div>
+      <div class="partner-note">
+        <h3>Host a collection study</h3>
+        <p>
+          Factory and workshop teams can propose a task, discuss restricted
+          areas and help define a pilot.
+        </p>
+        <a class="btn paperbtn" href="/become-a-data-partner/">
+          Become a data partner
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .process { gap:clamp(8px, 1vw, 14px); border:0; background:transparent; }
+  .process article, .process article + article {
+    padding:clamp(18px, 2vw, 30px); border:1px solid var(--line);
+    border-radius:5px; background:var(--paper); box-shadow:3px 4px 0 var(--paper-edge);
+  }
+  .card-top { border-bottom:1px solid var(--line); padding-bottom:18px; margin-bottom:17px; }
+  .card-top .mono { font-variant-numeric:tabular-nums; border:1px solid var(--line); border-radius:3px; padding:3px 7px; }
+  .process h3 { font:400 clamp(1.65rem,2.1vw,2.15rem)/1.1 var(--serif); color:var(--ink-teal); }
+  .ruled a { align-items:flex-start; gap:12px; padding:17px 8px; }
+  .ruled a > :global(svg) { flex:none; margin-top:5px; }
+  .ruled .industry-entry { padding:0; min-width:0; }
+  .industry-entry strong { font:400 clamp(1.38rem,2.2vw,1.95rem)/1.25 var(--serif); }
+  .industry-study { display:flex; align-items:center; gap:16px; padding:8px 14px; margin-top:12px; border-block:1px solid var(--line); background:var(--band); }
+  .industry-study svg { flex:0 1 40%; min-width:0; height:76px; color:var(--ink-teal); }
+  .industry-study > span { flex:1; line-height:1.45; }
+  @media (max-width:480px) { .industry-study { gap:8px; padding:6px; } }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .process article[data-entering] .card-top :global(svg),
+    .ruled a[data-entering] > :global(svg:first-child),
+    .process article:is(:hover, :active) .card-top :global(svg),
+    .ruled a:is(:hover, :focus-visible, :active) > :global(svg:first-child) {
+      animation: ink-nod 400ms ease-out;
+    }
+  }
+  @keyframes ink-nod {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    40% { transform: translateY(-3px) rotate(-7deg); }
+    75% { transform: translateY(-1px) rotate(3deg); }
+  }
+</style>
+<script>
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const element = entry.target;
+        element.setAttribute("data-entering", "");
+        setTimeout(() => element.removeAttribute("data-entering"), 450);
+        observer.unobserve(element);
+      }
+    }, { threshold: 0.6 });
+    document.querySelectorAll(".process article, .ruled a").forEach(el => observer.observe(el));
+  }
+</script>

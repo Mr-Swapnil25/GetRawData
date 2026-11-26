@@ -1,0 +1,174 @@
+---
+import "../styles/site.css";
+import "@fontsource/instrument-serif/latin-400.css";
+import "@fontsource/instrument-serif/latin-400-italic.css";
+import "@fontsource/instrument-sans/latin-400.css";
+import "@fontsource/instrument-sans/latin-600.css";
+import "@fontsource/ibm-plex-mono/latin-400.css";
+import PrivacyChoices from "../components/PrivacyChoices.astro";
+import Icon from "../components/Icon.astro";
+import { nav, company } from "../content/site";
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const path = Astro.url.pathname;
+const home = path === "/";
+const links = [
+  ...nav,
+  ["Data partners", "/become-a-data-partner/"],
+  ["Trust", "/trust/"],
+  ["Contact", "/contact/"],
+  ["Privacy", "/privacy/"],
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/mark.svg" />
+    <title>{title} | GetRawData</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <meta property="og:title" content={title + " | GetRawData"} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={new URL("/social.png", Astro.site)} />
+    <meta property="og:url" content={new URL(path, Astro.site)} />
+  </head>
+  <body>
+    <a href="#content" class="skip">
+      Skip to content
+    </a>
+    <header>
+      <div class="wrap head">
+        <a class="brand" href="/" aria-label="GetRawData home">
+          <img
+            class="wordmark"
+            src="/brand/getrawdata-horizontal.svg"
+            width="152"
+            height="34"
+            alt="GetRawData"
+          />
+        </a>
+        <nav class="desk" aria-label="Main">
+          {nav.map(([label, url]) => (
+            <a href={url} aria-current={path === url ? "page" : undefined}>
+              {label}
+            </a>
+          ))}
+        </nav>
+        <a class="btn primary headcta" href="/for-ai-robotics/#enquiry">
+          <span class="wide-cta">Discuss a dataset</span>
+          <span class="short-cta">Enquire</span>
+        </a>
+        <button
+          type="button"
+          hidden
+          class="mobile-trigger plainicon"
+          aria-label="Open menu"
+          aria-controls="menu"
+          aria-expanded="false"
+        >
+          <Icon name="menu" />
+        </button>
+        <noscript>
+          <a class="mobile-fallback" href="#footer-nav">
+            Menu
+          </a>
+        </noscript>
+      </div>
+    </header>
+    <dialog aria-label="Site navigation" id="menu">
+      <div class="sheet-head">
+        <span class="brand">
+          <img
+            class="wordmark"
+            src="/brand/getrawdata-horizontal.svg"
+            width="152"
+            height="34"
+            alt="GetRawData"
+          />
+        </span>
+        <button class="plainicon" aria-label="Close menu" type="button">
+          <Icon name="close" />
+        </button>
+      </div>
+      <nav aria-label="Mobile">
+        <a href="/" aria-current={home ? "page" : undefined}>
+          Home
+        </a>
+        {links.map(([label, url]) => (
+          <a href={url} aria-current={url === path ? "page" : undefined}>
+            {label}
+          </a>
+        ))}
+        <a class="btn primary" href="/for-ai-robotics/#enquiry">
+          Discuss a dataset
+        </a>
+      </nav>
+    </dialog>
+    <main id="content" tabindex="-1">
+      <slot />
+    </main>
+    <PrivacyChoices />
+    <footer class="field-footer">
+      <div class="wrap footer-grid">
+        <div class="footer-imprint">
+          <a class="brand" href="/"><img class="wordmark" src="/brand/getrawdata-dark.svg" width="152" height="34" alt="GetRawData" /></a>
+          <p>First-person industrial data for AI and robotics.</p>
+          <span class="mono">{company.origin}</span>
+        </div>
+        <nav id="footer-nav" aria-label="Explore"><h2>Explore</h2>
+          {links.filter(([label]) => label !== "Privacy").map(([label,url]) => <a href={url}>{label}</a>)}
+        </nav>
+        <nav aria-label="Policies and rights"><h2>Policies &amp; rights</h2>
+          <a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of service</a><a href="/refunds/">Refund policy</a>
+          <a href="/cookies/#cookie-choices" id="cookie-page-link">Cookie policy &amp; choices</a>
+          <a href="/data-requests/">Request data deletion</a>
+        </nav>
+      </div>
+      <div class="wrap footer-colophon"><a href="/about/#business-details">Business details</a><a href="/credits/">Credits &amp; licences</a></div>
+    </footer>
+    <script>
+      const footer = document.querySelector(".field-footer")!;
+      const motion = matchMedia("(prefers-reduced-motion: reduce)");
+      const observer = new IntersectionObserver(async ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        if (motion.matches) return;
+        const { animate } = await import("animejs/animation");
+        if (!motion.matches) animate(".footer-colophon", { translateY: [6,0], duration: 260, ease: "outQuad" });
+      });
+      observer.observe(footer);
+    </script>
+    <script>
+      const dialog = document.querySelector<HTMLDialogElement>("#menu")!;
+      const trigger =
+        document.querySelector<HTMLButtonElement>(".mobile-trigger")!;
+      trigger.hidden = false;
+      trigger.addEventListener("click", () => {
+        dialog.showModal();
+        trigger.setAttribute("aria-expanded", "true");
+        document.body.classList.add("menu-open");
+      });
+      dialog
+        .querySelector("button")!
+        .addEventListener("click", () => dialog.close());
+      dialog
+        .querySelectorAll("a")
+        .forEach((a) => a.addEventListener("click", () => dialog.close()));
+      dialog.addEventListener("close", () => {
+        trigger.setAttribute("aria-expanded", "false");
+        document.body.classList.remove("menu-open");
+        trigger.focus();
+      });
+      matchMedia("(min-width: 901px)").addEventListener("change", (e) => {
+        if (e.matches && dialog.open) dialog.close();
+      });
+    </script>
+  </body>
+</html>

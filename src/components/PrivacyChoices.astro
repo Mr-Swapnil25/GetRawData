@@ -1,0 +1,59 @@
+<section
+  class="privacy-choices band"
+  aria-labelledby="choice-title"
+  id="cookie-choices"
+  hidden
+>
+  <div class="wrap choice-row">
+    <div>
+      <h2 id="choice-title">Remember your last study?</h2>
+      <p>
+        With your permission, this browser can reopen the last Capture Studies
+        plate you viewed. Both choices let you use the whole site.{" "}
+        <a href="/cookies/">Cookie policy</a>
+      </p>
+    </div>
+    <div class="actions">
+      <button class="btn outline" type="button" value="essential">
+        Essentials only
+      </button>
+      <button class="btn outline" type="button" value="remember">
+        Remember my study
+      </button>
+    </div>
+  </div>
+</section>
+<p class="wrap" role="status" id="choice-status" tabindex="-1"></p>
+<script>
+  import { currentChoice, setChoice } from "../lib/preferences.mjs";
+  const choices = document.querySelector<HTMLElement>("#cookie-choices")!;
+  const onPolicy = location.pathname.replace(/\/$/, "") === "/cookies";
+  const message = document.querySelector<HTMLElement>("#choice-status")!;
+  function show() {
+    choices.hidden = false;
+    const choice = currentChoice();
+    choices
+      .querySelectorAll("button")
+      .forEach((b) =>
+        b.setAttribute(
+          "aria-pressed",
+          String(choice === (b.value === "remember")),
+        ),
+      );
+  }
+
+  if (onPolicy || currentChoice() === undefined) show();
+
+  choices.addEventListener("click", (e) => {
+    const button = (e.target as HTMLElement).closest("button");
+    if (!button) return;
+    const remember = button.value === "remember";
+    setChoice(remember);
+    document.dispatchEvent(new Event("study-choice"));
+    if (onPolicy) show(); else choices.hidden = true;
+    message.focus({ preventScroll: true });
+    message.textContent = remember
+      ? "Your last study may now be saved on this device."
+      : "Essentials only. Any saved study has been cleared.";
+  });
+</script>

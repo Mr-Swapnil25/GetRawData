@@ -1,0 +1,82 @@
+---
+import Base from "../layouts/Base.astro";
+import Intro from "../components/PageIntro.astro";
+import Icon from "../components/Icon.astro";
+---
+
+<Base
+  title="About"
+  description="GetRawData is an early-stage project based in West Bengal, India, exploring first-person industrial data for AI and robotics."
+>
+  <Intro
+    section="About"
+    title="A field notebook from Bengal."
+    description="GetRawData is an early-stage project based in West Bengal, India. We are building our first partnerships around a simple question: what can AI learn from watching a person complete a task?"
+  />
+  <div class="band">
+    <div class="wrap section split">
+      <div>
+        <Icon name="compass" size={34} />
+        <h2>Why first person?</h2>
+        <p>
+          A camera at the worker’s viewpoint shows how a hand approaches a part,
+          which tool comes next and where attention turns. Those details help
+          define useful research questions.
+        </p>
+      </div>
+      <div>
+        <Icon name="layers" size={34} />
+        <h2>What we’re building.</h2>
+        <p>
+          Our proposed service spans scoped capture and processed datasets with
+          agreed annotations and quality checks. The next step is to define a
+          practical pilot with a site and an AI team.
+        </p>
+      </div>
+    </div>
+  </div>
+  <section class="wrap section editorial" id="business-details">
+    <div>
+      <span class="index">
+        <i></i> Business details
+      </span>
+      <h2>GetRawData.</h2>
+    </div>
+    <dl class="policy-grid">
+      <div>
+        <dt>Project and base</dt>
+        <dd>
+          GetRawData is a pre-registration startup operated by one founder in
+          West Bengal, India. The project has not yet registered a legal
+          business entity.
+        </dd>
+      </div>
+      <div>
+        <dt>Public operating location</dt>
+        <dd>West Bengal, India</dd>
+      </div>
+      <div>
+        <dt>Website</dt>
+        <dd>getrawdata.xyz</dd>
+      </div>
+      <div>
+        <dt>Business enquiries</dt>
+        <dd>
+          <a href="/contact/">Contact the project team</a>
+        </dd>
+      </div>
+      <div>
+        <dt>Privacy contact</dt>
+        <dd>
+          <a href="/data-requests/">Send a privacy request</a>
+        </dd>
+      </div>
+    </dl>
+  </section>
+  <div class="wrap closing">
+    <h2>Start a conversation.</h2>
+    <a class="btn primary" href="/contact/">
+      Contact the team
+    </a>
+  </div>
+</Base>

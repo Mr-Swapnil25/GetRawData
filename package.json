@@ -1,0 +1,38 @@
+{
+  "name": "getrawdata-fieldbook",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "node scripts/preview.mjs",
+    "build": "astro build && node scripts/postbuild.mjs",
+    "preview": "node scripts/preview.mjs",
+    "check": "astro check",
+    "test": "node --test tests/*.test.mjs",
+    "qa": "node scripts/qa.mjs",
+    "dev:watch": "astro dev",
+    "format": "prettier --plugin=prettier-plugin-astro --write src scripts functions tests"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.2.0",
+    "@fontsource/instrument-sans": "^5.2.0",
+    "@fontsource/instrument-serif": "^5.2.0",
+    "animejs": "^4.5.0",
+    "astro": "7.4.13",
+    "d3-geo": "^3.1.2",
+    "gsap": "^3.15.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@types/d3-geo": "^3.1.1",
+    "axe-core": "^4.11.0",
+    "lighthouse": "^12.8.2",
+    "playwright-core": "^1.56.0",
+    "prettier": "^3.10.1",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "~5.9.3"
+  }
+}

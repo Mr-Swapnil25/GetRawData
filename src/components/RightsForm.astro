@@ -1,0 +1,60 @@
+---
+import DeliveryForm from "./DeliveryForm.astro";
+interface Props {
+  unsubscribe?: boolean;
+}
+const { unsubscribe = false } = Astro.props;
+---
+
+<section class="band">
+  <div class="wrap section editorial">
+    <aside>
+      <h2>{unsubscribe ? "Stop follow-ups." : "Your request."}</h2>
+      <p>
+        {unsubscribe
+          ? "Use the email address that received the message. You can also reply to an earlier GetRawData email and ask us to stop follow-ups."
+          : "Use the email address associated with the enquiry. The team may verify control of that address before changing or disclosing a record."}
+      </p>
+      <a class="text-link" href="/privacy/">
+        Read the privacy policy
+      </a>
+    </aside>
+    <DeliveryForm title={unsubscribe ? "Unsubscribe" : "Privacy Request"}>
+      <label>Your name <small>(optional)</small><input name="name" autocomplete="name" maxlength="250" /></label>
+      {unsubscribe ? (
+        <input type="hidden" name="operation" value="unsubscribe" />
+      ) : (
+        <label>
+          Request type
+          <select name="operation" required>
+            <option value="">Choose a request</option>
+            <option value="deletion">Delete my enquiry data</option>
+            <option value="access">Access my enquiry data</option>
+            <option value="correction">Correct my enquiry data</option>
+          </select>
+        </label>
+      )}
+      <label>
+        Email address
+        <input
+          type="email"
+          name="email"
+          autocomplete="email"
+          maxlength="254"
+          required
+        />
+      </label>
+      {unsubscribe ? (
+        <input type="hidden" name="message" value="Please stop optional follow-up emails to this address." />
+      ) : (
+        <label>Additional details <small>(optional)</small>
+          <textarea name="message" rows="3" maxlength="3000"></textarea>
+        </label>
+      )}
+      <p class="delivery">FormSubmit forwards your request to the team for review.</p>
+      <button class="btn primary" type="submit">
+        {unsubscribe ? "Request unsubscribe" : "Send privacy request"}
+      </button>
+    </DeliveryForm>
+  </div>
+</section>

@@ -1,0 +1,44 @@
+---
+import Base from "../layouts/Base.astro";
+import Intro from "../components/PageIntro.astro";
+import Form from "../components/Enquiry.astro";
+---
+
+<Base
+  title="Become a data partner"
+  description="Explore a consent-led pilot at your factory, workshop or industrial site in West Bengal."
+>
+  <Intro
+    section="Data partners"
+    title="Bring a site into the study."
+    description="If you run a factory, workshop or logistics operation, start with one ordinary task. Together we can discuss what is practical to observe and what must stay private."
+  >
+    <a href="#enquiry" class="btn primary">
+      Discuss your site
+    </a>
+  </Intro>
+  <div class="wrap benefits">
+    <article>
+      <h2>Choose a task</h2>
+      <p>
+        Suggest a repeatable activity that could be observed without disrupting
+        the work.
+      </p>
+    </article>
+    <article>
+      <h2>Set boundaries</h2>
+      <p>
+        Identify restricted areas and agree the schedule, approvals and
+        participant briefing.
+      </p>
+    </article>
+    <article>
+      <h2>Review a pilot</h2>
+      <p>
+        Discuss the review process, redaction needs and permitted uses before
+        collection.
+      </p>
+    </article>
+  </div>
+  <Form kind="partner" />
+</Base>

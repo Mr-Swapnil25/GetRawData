@@ -1,0 +1,40 @@
+---
+import Base from "../layouts/Base.astro";
+import WestBengalCoverageMap from "../components/WestBengalCoverageMap.astro";
+import Intro from "../components/PageIntro.astro";
+import Icon from "../components/Icon.astro";
+import { industries } from "../content/site";
+---
+
+<Base
+  title="Industries"
+  description="Explore illustrative industrial tasks and research questions for first-person data collection."
+>
+  <Intro
+    section="Industries"
+    title="Work, in context."
+    description="Explore possible collection settings in West Bengal. These illustrative tasks are starting points for a brief. Site access and availability are confirmed for each project."
+  />
+  <WestBengalCoverageMap />
+  <div class="band">
+    <div class="wrap section industry-grid">
+      {industries.map((s) => (
+        <article id={s.icon}>
+          <Icon name={s.icon} size={32} />
+          <h2>{s.name}</h2>
+          <p>{s.task}.</p>
+          <div class="use">
+            <span class="mono">AI use case</span>
+            {s.use}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+  <div class="wrap closing">
+    <h2>Have a site in mind?</h2>
+    <a class="btn primary" href="/become-a-data-partner/">
+      Discuss a partnership
+    </a>
+  </div>
+</Base>

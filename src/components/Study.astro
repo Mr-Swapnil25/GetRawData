@@ -1,0 +1,198 @@
+---
+import { studies } from "../content/site";
+import Icon from "./Icon.astro";
+
+import rig from "../../public/art/capture-rig.svg?raw";
+
+import inspection from "../../public/art/inspection.svg?raw";
+const drawings: Record<string, string> = { rig, inspection };
+const total = String(studies.length).padStart(2, "0");
+---
+
+<figure class="study">
+  <div class="study-top">
+    <span>
+      <i class="reticle" aria-hidden="true"></i> Capture studies
+    </span>
+    <span class="fig-no">FIG. 01 / {total}</span>
+  </div>
+  <div class="drawing">
+    {studies.map((s, i) => (
+      <div
+        data-plate={s.id}
+        data-name={s.name}
+        data-legend={s.labels}
+        hidden={i !== 0}
+      >
+        {s.file.endsWith(".gif") ? (
+          <picture class="study-loop">
+            <source media="(prefers-reduced-motion: reduce)" srcset={"/art/" + s.file.replace(".gif", "-still.webp")} />
+            <img class="study-art" src={"/art/" + s.file} width="640" height="360"
+              loading={i === 0 ? "eager" : "lazy"} alt={s.alt} />
+          </picture>
+        ) : (
+          <div class="study-vector" role="img" aria-label={s.alt} set:html={drawings[s.id]} />
+        )}
+      </div>
+    ))}
+    <span class="corners" aria-hidden="true"></span>
+  </div>
+  <figcaption>
+    <div aria-live="polite">
+      <span class="mono">
+        <svg
+          class="study-caption-mark"
+          aria-hidden="true"
+          width="25"
+          height="10"
+          viewBox="0 0 25 10"
+        >
+          <path
+            class="caption-leader"
+            pathLength="1"
+            d="M1 8 6 3h18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+          />
+        </svg>
+        Illustrative study
+      </span>
+      <strong class="plate-name">{studies[0].name}</strong>
+      <span class="plate-labels">{studies[0].labels}</span>
+    </div>
+    <div class="pager" role="group" aria-label="Illustration navigation">
+      <button
+        class="plainicon"
+        type="button"
+        aria-label="Previous illustration"
+      >
+        <Icon name="left" size={17} />
+      </button>
+      <button class="plainicon" type="button" aria-label="Next illustration">
+        <Icon name="right" size={17} />
+      </button>
+    </div>
+  </figcaption>
+  <div class="study-links">
+    <span class="study-callout" aria-hidden="true">
+      Follow one action
+      <svg width="36" height="27" viewBox="0 0 36 27" fill="none">
+        <path
+          d="M2 4c11-3 26-2 29 6 2 6-1 11-7 14m1-8-2 9 8-3"
+          pathLength="1"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-dasharray="1 1"
+        />
+      </svg>
+    </span>
+    <a href="/how-it-works/#sample-annotation">See the sample annotation</a>
+  </div>
+</figure>
+<script is:inline>
+  (() => {
+    const figure = document.querySelector(".study");
+    const plates = [...figure.querySelectorAll("[data-plate]")];
+    let current = 0;
+    let used = false;
+
+    function show(index) {
+      current = (index + plates.length) % plates.length;
+      plates.forEach((plate, i) => { plate.hidden = i !== current; });
+      const plate = plates[current];
+      const format = value => String(value).padStart(2, "0");
+      figure.querySelector(".fig-no").textContent = "FIG. " + format(current + 1) + " / " + format(plates.length);
+      figure.querySelector(".plate-name").textContent = plate.dataset.name;
+      figure.querySelector(".plate-labels").textContent = plate.dataset.legend;
+    }
+
+    figure.querySelectorAll(".pager button").forEach((button, i) => {
+      button.addEventListener("click", () => {
+        used = true;
+        show(current + (i ? 1 : -1));
+        figure.dispatchEvent(new Event("study-select"));
+      });
+    });
+    figure.addEventListener("study-restore", event => {
+      const index = plates.findIndex(plate => plate.dataset.plate === event.detail);
+      if (!used && index >= 0) show(index);
+    });
+  })();
+</script>
+<script>
+  import { savedStudy, rememberStudy } from "../lib/preferences.mjs";
+  const figure = document.querySelector(".study")!;
+  const selectedId = () => figure.querySelector<HTMLElement>("[data-plate]:not([hidden])")?.dataset.plate;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const leader = figure.querySelector<SVGPathElement>(".caption-leader")!;
+  type StrokeAnimation = { revert(): void };
+  let active: StrokeAnimation | undefined;
+  let calloutStroke: StrokeAnimation | undefined;
+  let drawVersion = 0;
+
+  const callout = figure.querySelector<HTMLElement>(".study-callout")!;
+  const calloutPath = callout.querySelector("path")!;
+
+  async function drawCallout() {
+    if (reduced.matches || callout.closest('[data-motion="none"]')) return;
+    try {
+      const [{ animate }, { cubicBezier }] = await Promise.all([
+        import("animejs/animation"),
+        import("animejs/easings/cubic-bezier"),
+      ]);
+      if (reduced.matches) return;
+      calloutStroke = animate(calloutPath, {
+        strokeDashoffset: [1, 0],
+        duration: 580,
+        ease: cubicBezier(0.2, 0.7, 0.2, 1),
+      });
+    } catch {
+      /* The complete stroke is rendered in HTML. */
+    }
+  }
+  if (!reduced.matches && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      void drawCallout();
+    });
+    observer.observe(callout);
+  }
+
+  async function drawAnnotation() {
+    const version = ++drawVersion;
+    active?.revert();
+    active = undefined;
+    if (reduced.matches) return;
+    try {
+      const { animate } = await import("animejs/animation");
+      if (version !== drawVersion || reduced.matches) return;
+      active = animate(leader, {
+        strokeDasharray: "1 1",
+        strokeDashoffset: [1, 0],
+        duration: 250,
+        ease: "outQuad",
+      });
+    } catch {
+      /* The complete stroke is rendered in HTML. */
+    }
+  }
+  reduced.addEventListener("change", () => {
+    drawVersion++;
+    active?.revert();
+    active = undefined;
+    calloutStroke?.revert();
+    calloutStroke = undefined;
+  });
+
+
+  figure.dispatchEvent(new CustomEvent("study-restore", { detail: savedStudy() }));
+  figure.addEventListener("study-select", () => {
+    rememberStudy(selectedId());
+    void drawAnnotation();
+  });
+  document.addEventListener("study-choice", () => rememberStudy(selectedId()));
+</script>

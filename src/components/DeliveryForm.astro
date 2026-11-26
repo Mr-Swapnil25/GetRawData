@@ -1,0 +1,16 @@
+---
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+// Replace the activation address with the provider-issued alias after verification.
+const recipient = "hello@getrawdata.xyz";
+---
+<form method="POST" action={`https://formsubmit.co/${recipient}`}>
+  <input type="hidden" name="_subject" value={`[Form: ${title}]`} />
+  <input type="hidden" name="_next" value="https://getrawdata.xyz/thank-you/" />
+  <div hidden aria-hidden="true">
+    <label>Leave empty <input name="_honey" type="text" tabindex="-1" autocomplete="off" /></label>
+  </div>
+  <slot />
+</form>

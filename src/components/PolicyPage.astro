@@ -1,0 +1,28 @@
+---
+import Base from "../layouts/Base.astro";
+import Intro from "./PageIntro.astro";
+interface Props {
+  title: string;
+  description: string;
+  side: string;
+}
+const { title, description, side } = Astro.props;
+---
+
+<Base title={title} description={description}>
+  <Intro section={title} title={title} description={description} />
+  <div class="band">
+    <div class="wrap section editorial">
+      <aside>
+        <span class="index">
+          <i></i> Website information
+        </span>
+        <h2>{side}</h2>
+        <p class="mono">Updated 24 November 2026</p>
+      </aside>
+      <div class="articles">
+        <slot />
+      </div>
+    </div>
+  </div>
+</Base>

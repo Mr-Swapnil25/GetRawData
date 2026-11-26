@@ -1,0 +1,159 @@
+---
+import DeliveryForm from "./DeliveryForm.astro";
+import { industries } from "../content/site";
+interface Props {
+  kind: "buyer" | "partner" | "general";
+}
+const { kind } = Astro.props;
+const heading = {
+  buyer: "Dataset enquiry",
+  partner: "Site partnership enquiry",
+  general: "Contact the team",
+}[kind];
+const industryNames = industries.map((s) => s.name);
+---
+
+<section class="band" id="enquiry">
+  <div class="wrap section editorial">
+    <aside>
+      <span class="index">
+        <i></i> Enquiries
+      </span>
+      <h2>{heading}.</h2>
+      <p>
+        {kind === "partner"
+          ? "Describe a task in broad terms. Please leave out worker names, proprietary processes and sensitive site details."
+          : "Tell us enough to understand your question. Please leave out confidential material and personal details about anyone else."}
+      </p>
+      <a class="text-link" href="/privacy/">
+        How we handle enquiries
+      </a>
+    </aside>
+    <DeliveryForm title={{buyer: "Dataset Enquiry", partner: "Site Partnership", general: "General Contact"}[kind]}>
+      <div class="form-grid">
+        <label>
+          Your name <small>(optional)</small>
+          <input name="name" autocomplete="name" maxlength="250" />
+        </label>
+        <label>
+          Reply email
+          <input
+            type="email"
+            name="email"
+            autocomplete="email"
+            required
+            maxlength="250"
+          />
+        </label>
+      </div>
+      {kind !== "general" && (
+        <label>
+          Organisation <small>(optional)</small>
+          <input
+            name="organisation"
+            autocomplete="organization"
+            maxlength="250"
+          />
+        </label>
+      )}
+      {kind === "buyer" && (
+        <>
+          <label>
+            Research use case <small>(optional)</small>
+            <select name="use_case">
+              <option value="">Select a use case</option>
+              {[
+                "Robotics manipulation",
+                "Vision model training",
+                "Embodied AI research",
+                "Other",
+              ].map((s) => (
+                <option>{s}</option>
+              ))}
+            </select>
+          </label>
+          <details>
+            <summary>Additional dataset requirements (optional)</summary>
+            <div class="form-grid">
+              {[
+                ["environments", "Environments needed"],
+                ["tasks", "Tasks needed"],
+                ["volume", "Estimated volume"],
+                ["timeline", "Timeline"],
+                ["geography", "Preferred geography"],
+                ["licence", "Licence needs"],
+              ].map(([n, l]) => (
+                <label>
+                  {l}
+                  <input name={n} maxlength="250" />
+                </label>
+              ))}
+            </div>
+          </details>
+        </>
+      )}
+      {kind === "partner" && (
+        <>
+          <div class="form-grid">
+            <label>
+              Site type <small>(optional)</small>
+              <select name="site_type">
+                <option value="">Select a site type</option>
+                {industryNames.map((s) => (
+                  <option>{s}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              District or state <small>(optional)</small>
+              <input name="location" maxlength="250" />
+            </label>
+          </div>
+          <details>
+            <summary>Additional site details (optional)</summary>
+            <div class="form-grid">
+              {[
+                ["tasks", "Tasks we could observe"],
+                ["concerns", "Questions or concerns"],
+              ].map(([n, l]) => (
+                <label>
+                  {l}
+                  <input name={n} maxlength="250" />
+                </label>
+              ))}
+            </div>
+          </details>
+        </>
+      )}
+      {kind === "general" && (
+        <label>
+          Topic <small>(optional)</small>
+          <select name="subject">
+            <option>General enquiry</option>
+            <option>Billing question</option>
+            <option>Site or participant concern</option>
+          </select>
+        </label>
+      )}
+      <label>
+        {kind === "buyer"
+          ? "What task do you want to study?"
+          : kind === "partner"
+            ? "What would you like to discuss?"
+            : "Your message"}
+        <textarea rows="4" name="message" required maxlength="3000"></textarea>
+      </label>
+      <label class="consent">
+        <input type="checkbox" name="consent" value="yes" required />
+        <span>
+          I agree to be contacted about this enquiry. I have read the{" "}
+          <a href="/privacy/">privacy notice</a>.
+        </span>
+      </label>
+      <p class="delivery">FormSubmit forwards your message to our team.</p>
+      <button type="submit" class="btn primary">
+        {{buyer: "Send dataset enquiry", partner: "Request enquiry", general: "Send message"}[kind]}
+      </button>
+    </DeliveryForm>
+  </div>
+</section>

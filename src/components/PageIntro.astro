@@ -1,0 +1,19 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  section: string;
+}
+const { title, description, section } = Astro.props;
+---
+
+<section class="wrap page-intro">
+  <div class="crumb">
+    <a href="/">Field notebook</a>
+    <span aria-hidden="true"> / </span>
+    {section}
+  </div>
+  <h1>{title}</h1>
+  <p>{description}</p>
+  <slot />
+</section>

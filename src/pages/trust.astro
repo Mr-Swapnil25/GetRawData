@@ -1,0 +1,44 @@
+---
+import Base from "../layouts/Base.astro";
+import Intro from "../components/PageIntro.astro";
+import { trust } from "../content/site";
+---
+
+<Base
+  title="Data responsibility"
+  description="Our proposed approach to site permission, participant consent, redaction, retention and licensing."
+>
+  <Intro
+    section="Data responsibility"
+    title="Permission at every step."
+    description="A dataset brief needs clear boundaries for the people doing the work and the teams using the footage. These are the safeguards we propose for each pilot."
+  />
+  <div class="band">
+    <div class="wrap section editorial">
+      <aside>
+        <span class="index">
+          <i></i> Data responsibility
+        </span>
+        <h2>
+          What to agree
+          <br />
+          before recording.
+        </h2>
+      </aside>
+      <div class="articles">
+        {trust.map(([t, p]) => (
+          <article>
+            <h3>{t}</h3>
+            <p>{p}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+  <div class="wrap closing">
+    <h2>Discuss a site concern.</h2>
+    <a class="btn outline" href="/contact/">
+      Contact GetRawData
+    </a>
+  </div>
+</Base>

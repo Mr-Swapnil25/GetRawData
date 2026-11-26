@@ -1,0 +1,17 @@
+---
+import Base from "../layouts/Base.astro";
+import Intro from "../components/PageIntro.astro";
+import RightsForm from "../components/RightsForm.astro";
+---
+
+<Base
+  title="Unsubscribe"
+  description="Ask GetRawData to stop optional follow-up messages."
+>
+  <Intro
+    section="Privacy"
+    title="Unsubscribe from follow-ups."
+    description="If you received an optional follow-up and would like it to stop, send a request for that address. A prior enquiry does not sign you up for a newsletter."
+  />
+  <RightsForm unsubscribe />
+</Base>

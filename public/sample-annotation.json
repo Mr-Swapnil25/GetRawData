@@ -1,0 +1,10 @@
+{
+  "provenance": "illustrative",
+  "recording": null,
+  "time_unit": "seconds",
+  "start": 2.0,
+  "end": 4.5,
+  "action": "align_collar_with_shaft",
+  "objects": ["hex_collar", "shaft"],
+  "review_cue": "Both hands and the shaft opening should be visible at first contact."
+}

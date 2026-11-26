@@ -1,0 +1,44 @@
+---
+import Base from "../layouts/Base.astro";
+import Intro from "../components/PageIntro.astro";
+import Form from "../components/Enquiry.astro";
+---
+
+<Base
+  title="For AI and robotics teams"
+  description="Scope a first-person dataset for robotics manipulation, vision model training or embodied AI research."
+>
+  <Intro
+    section="For AI teams"
+    title="Start with the task."
+    description="Which action does your model need to understand? Define the environment, camera viewpoint and labels with us before committing to a collection."
+  >
+    <a class="btn primary" href="#enquiry">
+      Prepare a dataset brief
+    </a>
+  </Intro>
+  <div class="wrap benefits">
+    <article>
+      <h2>Scoped footage</h2>
+      <p>
+        Specify the tools, task sequence, recording conditions and permitted use
+        for a proposed pilot.
+      </p>
+    </article>
+    <article>
+      <h2>Structured annotations</h2>
+      <p>
+        Choose action boundaries, object labels or task notes to match your
+        research question.
+      </p>
+    </article>
+    <article>
+      <h2>Delivery format</h2>
+      <p>
+        Agree on clip organisation, metadata, quality notes and licensing before
+        capture begins.
+      </p>
+    </article>
+  </div>
+  <Form kind="buyer" />
+</Base>

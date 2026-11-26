@@ -1,0 +1,143 @@
+---
+import { initialView } from "../lib/assembly-model.mjs";
+---
+
+<div class="assembly-model">
+  <div class="model-viewport">
+    <img
+      class="static-model"
+      loading="lazy"
+      width="640"
+      height="300"
+      src="/art/shaft-study.svg"
+      alt="Illustrative exploded assembly. A hexagonal collar slides over the narrow end of a stepped shaft until it meets the shoulder."
+    />
+    <svg
+      class="moving-model"
+      data-inactive
+      viewBox="0 0 640 300"
+      role="img"
+      aria-label="Three-dimensional shaft and collar assembly. The collar moves along the shaft’s axis."
+      xmlns="http://www.w3.org/2000/svg"
+    ></svg>
+  </div>
+  <div class="model-tools" hidden>
+    <label>
+      Rotate view <output>{initialView.angle}°</output>
+      <input
+        class="model-angle"
+        type="range"
+        min="-180"
+        max="180"
+        step="5"
+        value={initialView.angle}
+        aria-label="Rotate model view"
+        aria-valuetext={initialView.angle + " degrees"}
+      />
+    </label>
+    <label>
+      Separate collar <output>{initialView.travel}%</output>
+      <input
+        class="model-travel"
+        type="range"
+        min="0"
+        max="100"
+        step="5"
+        value={initialView.travel}
+        aria-label="Separate collar from shaft"
+        aria-valuetext={initialView.travel + " percent of travel"}
+      />
+    </label>
+  </div>
+</div>
+<style>
+  .model-viewport {
+    position: relative;
+    aspect-ratio: 640/300;
+  }
+  .model-viewport .static-model,
+  .model-viewport .moving-model {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 640/300;
+  }
+  .model-viewport .moving-model[data-inactive] {
+    display: none;
+  }
+  .model-tools {
+    padding: 4px 20px 8px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    border-top: 1px solid var(--line);
+    background: var(--light);
+  }
+  .model-tools label {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    color: var(--ink-teal);
+    font: 600 0.84rem/1.4 var(--sans);
+  }
+  .model-tools output {
+    text-align: right;
+    font: 400 0.79rem var(--mono);
+  }
+  .model-tools input[type="range"] {
+    grid-column: span 2;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    min-height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    accent-color: var(--ink-teal);
+    cursor: pointer;
+  }
+  .model-tools label {
+    padding-top: 8px;
+  }
+  @media (max-width: 460px) {
+    .model-tools {
+      padding-inline: 12px;
+      gap: 12px;
+    }
+    .model-tools label {
+      font-size: 0.79rem;
+    }
+  }
+</style>
+<script>
+  import { modelMarkup } from "../lib/assembly-model.mjs";
+  for (const model of document.querySelectorAll<HTMLElement>(
+    ".assembly-model",
+  )) {
+    const controls = model.querySelector<HTMLElement>(".model-tools")!;
+    const angle = controls.querySelector<HTMLInputElement>(".model-angle")!;
+    const travel = controls.querySelector<HTMLInputElement>(".model-travel")!;
+    const graphic = model.querySelector<SVGSVGElement>(".moving-model")!;
+    const fallback = model.querySelector<HTMLImageElement>(".static-model")!;
+    controls.hidden = false;
+    controls.addEventListener("input", () => {
+      const degrees = angle.valueAsNumber;
+      const distance = travel.valueAsNumber;
+      graphic.innerHTML = modelMarkup(degrees, distance);
+      fallback.hidden = true;
+      graphic.removeAttribute("data-inactive");
+      angle.previousElementSibling!.textContent = degrees + "°";
+      travel.previousElementSibling!.textContent = distance + "%";
+      angle.setAttribute("aria-valuetext", degrees + " degrees");
+      travel.setAttribute(
+        "aria-valuetext",
+        distance === 0
+          ? "Seated against the shoulder"
+          : distance + " percent of travel",
+      );
+    });
+  }
+</script>

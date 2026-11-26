@@ -1,0 +1,378 @@
+---
+import { geoMercator, geoPath } from "d3-geo";
+import type { MultiPolygon } from "geojson";
+import india from "../content/geography/india.json";
+import bengal from "../content/geography/west-bengal.json";
+
+const national = geoMercator().fitExtent(
+  [
+    [20, 14],
+    [460, 346],
+  ],
+  india as MultiPolygon,
+);
+const regional = geoMercator().fitExtent(
+  [
+    [20, 14],
+    [305, 346],
+  ],
+  bengal as MultiPolygon,
+);
+const overview = geoPath(national);
+const detail = geoPath(regional);
+import { locations as mapLocations } from "../content/map-locations";
+const locations = mapLocations.map((location) => ({
+  ...location,
+  point: regional(location.coordinates as [number, number])!,
+}));
+const islands = [
+  { name: "Lakshadweep", coordinate: [72.65, 10.56], end: 112, labelY: 305 },
+  {
+    name: "Andaman & Nicobar",
+    coordinate: [92.74, 11.65],
+    end: 430,
+    labelY: 322,
+  },
+];
+---
+
+<section
+  id="exploration-map"
+  class="geography band"
+  aria-labelledby="geography-title"
+>
+  <div class="wrap section">
+    <h2 id="geography-title">West Bengal industrial exploration map</h2>
+    <p class="section-intro">
+      Three places to explore for future field studies. Each point marks an area
+      of research interest. Collection and site access would require separate
+      agreements.
+    </p>
+    <div class="atlas">
+      <figure class="map-panel">
+        <figcaption>
+          India <span>National overview</span>
+        </figcaption>
+        <svg
+          viewBox="0 0 480 370"
+          role="img"
+          aria-labelledby="india-title india-desc"
+        >
+          <title id="india-title">West Bengal within India</title>
+          <desc id="india-desc">
+            The national outline includes Lakshadweep and the Andaman and
+            Nicobar Islands. West Bengal is labelled and hatched in the east.
+          </desc>
+          <defs>
+            <pattern
+              id="wb-hatch"
+              patternUnits="userSpaceOnUse"
+              width="4"
+              height="4"
+            >
+              <path d="M-1 1L1 -1 M0 4L4 0 M3 5L5 3" class="hatch" />
+            </pattern>
+          </defs>
+          <path class="land" d={overview(india as MultiPolygon) ?? ""} />
+          <path class="wb-state" d={overview(bengal as MultiPolygon) ?? ""} />
+          <path
+            fill="url(#wb-hatch)"
+            d={overview(bengal as MultiPolygon) ?? ""}
+          />
+          <path class="leader" d="M291 164 L333 195 H386" />
+          <text class="state-name" x="347" y="214">
+            West Bengal
+          </text>
+          {islands.map((island) => {
+            const [x, y] = national(island.coordinate as [number, number])!;
+            return (
+              <g>
+                <path
+                  class="island-leader"
+                  d={
+                    "M" +
+                    x +
+                    " " +
+                    y +
+                    " L" +
+                    island.end +
+                    " " +
+                    (island.labelY - 12)
+                  }
+                />
+                <text
+                  class="island-label"
+                  x={island.end}
+                  y={island.labelY}
+                  text-anchor="middle"
+                >
+                  {island.name}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+      </figure>
+      <figure class="map-panel">
+        <figcaption>
+          West Bengal <span>Research locations</span>
+        </figcaption>
+        <svg
+          viewBox="0 0 325 370"
+          role="group"
+          aria-labelledby="bengal-title"
+          aria-describedby="bengal-desc"
+        >
+          <title id="bengal-title">Research locations in West Bengal</title>
+          <desc id="bengal-desc">
+            From north to south the places are Siliguri, Durgapur and Howrah.
+            Use the location selector beneath the maps to read their proposed
+            tasks.
+          </desc>
+          <path class="detail-state" d={detail(bengal as MultiPolygon) ?? ""} />
+          {locations.map(({ id, name, point: [x, y] }, i) => (
+            <a
+              href={"#map-note-" + id}
+              tabindex="-1"
+              data-point={id}
+              data-selected={i === 0 ? "true" : "false"}
+            >
+              <title>{name} research location. Select to read the proposed task.</title>
+              <circle cx={x} cy={y} r="22" fill="transparent" />
+              <circle class="marker-halo" cx={x} cy={y} r="9" />
+              <circle class="marker" cx={x} cy={y} r="4.6" />
+              <path d={"M" + (x + 8) + " " + y + "h16"} class="leader" />
+              <text class="town-label" x={x + 28} y={y + 5}>
+                {name}
+              </text>
+            </a>
+          ))}
+        </svg>
+      </figure>
+    </div>
+    <div class="map-notes">
+      <fieldset class="location-selector" hidden>
+        <legend>Explore a research location</legend>
+        {locations.map(({ name, id }, i) => (
+          <label>
+            <input
+              type="radio"
+              name="research-location"
+              value={id}
+              checked={i === 0}
+            />
+            <span>{name}</span>
+          </label>
+        ))}
+      </fieldset>
+      <div class="notes" aria-live="polite" aria-atomic="true">
+        {locations.map(({ id, name, task, question }) => (
+          <article data-note={id} id={"map-note-" + id}>
+            <h3>
+              {name} <span>·</span> {task}
+            </h3>
+            <p>{question}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .geography {
+    scroll-margin-top: 90px;
+  }
+  .atlas {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    margin-top: 32px;
+    border: 1px solid var(--line);
+    background: var(--light);
+  }
+  .map-panel {
+    min-width: 0;
+  }
+  .map-panel + .map-panel {
+    border-left: 1px solid var(--line);
+  }
+  .map-panel figcaption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-teal);
+    font-weight: 600;
+  }
+  figcaption span {
+    font: 400 0.78rem var(--mono);
+    color: var(--muted);
+  }
+  .map-panel svg {
+    width: 100%;
+    height: clamp(250px, 27vw, 360px);
+    display: block;
+  }
+  .land,
+  .detail-state {
+    fill: var(--paper-shade);
+    stroke: var(--ink-teal);
+    stroke-width: 0.9;
+    stroke-linejoin: round;
+  }
+  .detail-state {
+    fill: color-mix(in srgb, var(--ink-teal-soft) 14%, var(--paper));
+    stroke-width: 1.1;
+  }
+  .wb-state,
+  .marker {
+    fill: var(--ink-teal);
+    stroke: var(--ink-teal);
+    stroke-width: 0.8;
+  }
+  .hatch {
+    fill: none;
+    stroke: var(--paper);
+    stroke-width: 0.85;
+  }
+  .leader,
+  .island-leader {
+    fill: none;
+    stroke: var(--ink-teal);
+    stroke-width: 1;
+  }
+  .island-leader {
+    stroke-dasharray: 2.5 2.5;
+  }
+  .state-name,
+  .town-label,
+  .island-label {
+    font: 600 14px var(--sans);
+    fill: var(--ink-teal);
+    stroke: var(--light);
+    stroke-width: 3px;
+    paint-order: stroke fill;
+  }
+  .island-label {
+    font: 400 12px var(--sans);
+  }
+  [data-point] {
+    cursor: pointer;
+    text-decoration: none;
+  }
+  [data-point]:hover .town-label {
+    text-decoration: underline;
+  }
+  .marker-halo {
+    fill: var(--light);
+    stroke: var(--ink-teal);
+    stroke-width: 1.5;
+    opacity: 0;
+  }
+  [data-selected="true"] .marker-halo {
+    opacity: 1;
+  }
+  .map-notes {
+    display: grid;
+    grid-template-columns: minmax(240px, 0.7fr) minmax(0, 1.25fr);
+    gap: 24px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .location-selector {
+    min-width: 0;
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .location-selector legend {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink-teal);
+    padding: 0;
+    margin-bottom: 4px;
+  }
+  .location-selector label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 44px;
+    margin-right: 10px;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .location-selector input[type="radio"] {
+    appearance: auto;
+    accent-color: var(--ink-teal);
+    width: 16px;
+    height: 16px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+  }
+  .notes h3 {
+    font-size: 1.13rem;
+  }
+  .notes h3 span {
+    color: var(--muted);
+  }
+  .notes p {
+    margin-top: 6px;
+    font-size: 1rem;
+  }
+  .notes article + article:not([hidden]) {
+    margin-top: 10px;
+  }
+  @media (max-width: 620px) {
+    .atlas,
+    .map-notes {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .map-panel + .map-panel {
+      border-left: 0;
+      border-top: 1px solid var(--line);
+    }
+    .map-panel svg {
+      height: 260px;
+    }
+    .map-notes {
+      gap: 12px;
+    }
+    .map-panel figcaption {
+      padding: 9px 12px;
+    }
+  }
+</style>
+<script>
+  const map = document.querySelector<HTMLElement>("#exploration-map");
+  if (map) {
+    const selector =
+      map.querySelector<HTMLFieldSetElement>(".location-selector")!;
+    const update = (place: string) => {
+      map
+        .querySelectorAll<HTMLElement>("[data-note]")
+        .forEach((note) => (note.hidden = note.dataset.note !== place));
+      map
+        .querySelectorAll<SVGAElement>("[data-point]")
+        .forEach(
+          (point) =>
+            (point.dataset.selected = String(point.dataset.point === place)),
+        );
+    };
+    selector.hidden = false;
+    update(selector.querySelector<HTMLInputElement>("input:checked")!.value);
+    for (const marker of map.querySelectorAll<SVGAElement>("[data-point]")) {
+      marker.addEventListener("click", (event) => {
+        event.preventDefault();
+        const radio = selector.querySelector<HTMLInputElement>(
+          'input[value="' + marker.dataset.point + '"]',
+        );
+        radio?.click();
+      });
+    }
+    selector.addEventListener("change", (event) => {
+      if (event.target instanceof HTMLInputElement) update(event.target.value);
+    });
+  }
+</script>

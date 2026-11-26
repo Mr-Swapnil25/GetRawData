@@ -1,0 +1,31 @@
+---
+import Base from "../layouts/Base.astro";
+import Intro from "../components/PageIntro.astro";
+import Form from "../components/Enquiry.astro";
+---
+
+<Base
+  title="Contact"
+  description="Get in touch about a dataset, a site partnership or a question about data responsibility."
+>
+  <Intro
+    section="Contact"
+    title="Get in touch."
+    description="For research briefs, use the buyer form. For factory or workshop partnerships, tell us about your site. For other questions, use the enquiry below."
+  >
+    <div class="actions">
+      <a class="btn outline" href="/for-ai-robotics/#enquiry">
+        Buyer enquiry
+      </a>
+      <a class="btn outline" href="/become-a-data-partner/#enquiry">
+        Partner enquiry
+      </a>
+    </div>
+  </Intro>
+  <div class="wrap">
+    <a class="text-link" href="/data-requests/">
+      Access, correct or delete enquiry data
+    </a>
+  </div>
+  <Form kind="general" />
+</Base>
