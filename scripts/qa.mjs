@@ -28,9 +28,7 @@ const routes = [
   "/trust/",
   "/privacy/",
   "/terms/",
-  "/refunds/",
   "/cookies/",
-  "/credits/",
   "/unsubscribe/",
   "/data-requests/",
   "/thank-you/",
@@ -151,10 +149,10 @@ try {
     (await page.locator(".plate-name").textContent()).trim(),
     "Aligning a collar on a shaft",
   );
-  for (const route of ["/contact/", "/for-ai-robotics/", "/become-a-data-partner/", "/data-requests/", "/unsubscribe/"]) {
+  for (const route of ["/contact/#dataset", "/contact/#partnership", "/contact/#general", "/data-requests/", "/unsubscribe/"]) {
     await page.goto(base + route);
-    const form = page.locator("form");
-    assert.match(await form.getAttribute("action"), /^https:\/\/formsubmit\.co\//);
+    const form = page.locator("form:visible");
+    assert.equal(await form.getAttribute("action"), "/api/submit");
     assert.equal(await form.locator('input[type="file"]').count(), 0);
     assert.equal(await form.locator('[name="_next"]').inputValue(), "https://getrawdata.xyz/thank-you/");
     assert.ok(await form.locator('button[type="submit"]').isVisible());
@@ -166,7 +164,7 @@ try {
   });
   await standard.goto(base);
   await standard.getByRole("button", { name: "Next illustration" }).click();
-  await standard.goto(base + "/contact/");
+  await standard.goto(base + "/contact/#general");
   await standard.getByRole("button", { name: "Send message" }).waitFor();
   assert.deepEqual(errors, []);
   console.log(

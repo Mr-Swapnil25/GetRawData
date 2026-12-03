@@ -1,5 +1,4 @@
 ---
-import { locations } from "../content/map-locations";
 import PolicyPage from "../components/PolicyPage.astro";
 ---
 
@@ -58,46 +57,12 @@ import PolicyPage from "../components/PolicyPage.astro";
       </li>
     </ul>
   </article>
-    <article id="map-sources">
-      <h3>Map sources and licences</h3>
-      <p>
-        Land and coastlines were simplified for this illustration. The overview
-        uses the{" "}
-        <a href="https://github.com/datameet/maps/blob/master/Country/README.md">
-          DataMeet India composite
-        </a>{" "}
-        (2018,{" "}
-        <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>).
-        The state detail uses the{" "}
-        <a href="https://projects.datameet.org/maps/states/">
-          DataMeet Community Maps Project state boundaries
-        </a>{" "}
-        (2021 file revision,{" "}
-        <a href="https://creativecommons.org/licenses/by/2.5/in/">
-          CC BY 2.5 India
-        </a>
-        ).
-      </p>
-      <ul>
-        {locations.map(
-          ({ name, place, source, date, url, coordinates: [lon, lat] }) => (
-            <li>
-              <strong>{name}.</strong> {place}, {lat.toFixed(2)}° N,{" "}
-              {lon.toFixed(2)}° E. <a href={url}>{source}</a> ({date}).
-            </li>
-          ),
-        )}
-      </ul>
-      <p>
-        The markers locate towns and public geographic reference points.
-        Proposed tasks are illustrative.
-      </p>
-    </article>
   <article>
     <h3>Map and motion</h3>
     <p>
       The map uses <a href="/third-party/d3-geo.txt">D3-geo</a> during the
-      build.
+      build. Geographic source credits accompany the{" "}
+      <a href="/industries/#exploration-map">West Bengal exploration map</a>.
       The site bundles Anime.js locally for the annotation stroke and footer motion.{" "}
       <a href="/third-party/animejs.txt">Anime.js licence</a>.
     </p>

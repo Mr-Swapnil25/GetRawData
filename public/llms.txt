@@ -1,0 +1,17 @@
+# GetRawData
+
+> GetRawData explores first-person industrial video and task datasets for AI and robotics from its base in West Bengal, India.
+
+The technical illustrations, map markers and sample annotation explain possible collection setups. Site access, recording permissions, scope, labels and delivery terms are agreed for each project.
+
+## Dataset collection
+- [Methodology](https://getrawdata.xyz/how-it-works/): Capture, annotation, review and packaging.
+- [Example annotation](https://getrawdata.xyz/sample-annotation.json): An illustrative action segment.
+- [Industries](https://getrawdata.xyz/industries/): Industrial workflows and field settings.
+- [For AI teams](https://getrawdata.xyz/for-ai-robotics/): Scope a dataset brief.
+- [Data partners](https://getrawdata.xyz/become-a-data-partner/): Propose a site and task.
+
+## Organisation and enquiries
+- [About](https://getrawdata.xyz/about/): Business background and operating location.
+- [Data responsibility](https://getrawdata.xyz/trust/): Participant choice, site permissions and review.
+- [Contact](https://getrawdata.xyz/contact/): Dataset, site partnership and general enquiries.

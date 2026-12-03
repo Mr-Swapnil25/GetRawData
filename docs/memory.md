@@ -28,3 +28,8 @@ The operator and ironing GIFs and their reduced-motion stills use transparency s
 The three homepage field settings reveal illustrated task descriptions on hover or keyboard focus. Touch devices show the descriptions by default.
 
 The hero label has no red rule. Four closely spaced paper cards with bottom-right shadows present the dataset workflow, and button labels have no underline.
+
+The branded tab icon uses the green G-and-arrow on paper, with ICO and Apple touch icon fallbacks.
+All public forms post to the same-origin submission handler and return to branded confirmation or delivery-help pages.
+Contact groups three public enquiries; privacy and opt-out remain separate. Attribution notices live under Terms. Consent choices appear at the viewport bottom.
+Figure 03 has a copper iron base, matching still, and copper caption.

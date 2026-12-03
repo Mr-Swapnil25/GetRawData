@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Intro from "../components/PageIntro.astro";
-import Form from "../components/Enquiry.astro";
+
 ---
 
 <Base
@@ -13,7 +13,7 @@ import Form from "../components/Enquiry.astro";
     title="Bring a site into the study."
     description="If you run a factory, workshop or logistics operation, start with one ordinary task. Together we can discuss what is practical to observe and what must stay private."
   >
-    <a href="#enquiry" class="btn primary">
+    <a href="/contact/#partnership" class="btn primary">
       Discuss your site
     </a>
   </Intro>
@@ -40,5 +40,5 @@ import Form from "../components/Enquiry.astro";
       </p>
     </article>
   </div>
-  <Form kind="partner" />
+  <div class="wrap closing" id="enquiry"><a class="btn primary" href="/contact/#partnership">Open partnership enquiry</a></div>
 </Base>

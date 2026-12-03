@@ -42,7 +42,12 @@
       );
   }
 
-  if (onPolicy || currentChoice() === undefined) show();
+  function checkChoices() {
+    if (currentChoice() === undefined || (onPolicy && location.hash === "#cookie-choices")) show();
+  }
+  checkChoices();
+  window.addEventListener("hashchange", checkChoices);
+  document.querySelector("#cookie-page-link")?.addEventListener("click", () => { if (onPolicy) show(); });
 
   choices.addEventListener("click", (e) => {
     const button = (e.target as HTMLElement).closest("button");
@@ -50,10 +55,18 @@
     const remember = button.value === "remember";
     setChoice(remember);
     document.dispatchEvent(new Event("study-choice"));
-    if (onPolicy) show(); else choices.hidden = true;
+    choices.hidden = true;
     message.focus({ preventScroll: true });
     message.textContent = remember
       ? "Your last study may now be saved on this device."
       : "Essentials only. Any saved study has been cleared.";
   });
 </script>
+
+<style>
+.privacy-choices{position:fixed;z-index:50;inset:auto 0 0;background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -4px 18px #163a321a;max-height:52dvh;overflow:auto;padding-bottom:env(safe-area-inset-bottom)}
+.privacy-choices .choice-row{padding-block:12px}
+.choice-row h2{font-size:1.35rem;margin:0}
+.choice-row p{margin:3px 0;font-size:.9rem}
+@media(max-width:700px){.choice-row{display:grid;gap:5px}.choice-row .btn{min-height:40px;padding:5px 10px}}
+</style>

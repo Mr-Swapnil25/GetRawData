@@ -12,8 +12,14 @@ import Intro from "../components/PageIntro.astro";
     title="Thank you for getting in touch."
     description="If we need more information about your request, we’ll reply to the email address you provided."
   >
+    <img class="receipt-mark" src="/getrawdata-icon.svg" alt="" width="52" height="52" />
     <a class="btn primary" href="/">
       Back to the notebook
     </a>
   </Intro>
 </Base>
+
+<style>
+.receipt-mark { display:block; margin:20px 0; }
+@media(prefers-reduced-motion:no-preference){.receipt-mark {animation:appear .3s ease-out} @keyframes appear {from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}}
+</style>

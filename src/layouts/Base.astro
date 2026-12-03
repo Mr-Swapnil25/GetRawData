@@ -29,12 +29,20 @@ const links = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="/mark.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/getrawdata-icon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>{title} | GetRawData</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={new URL(path, Astro.site)} />
     <meta property="og:title" content={title + " | GetRawData"} />
     <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="GetRawData" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="GetRawData industrial field notebook" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:type" content="website" />
     <meta property="og:image" content={new URL("/social.png", Astro.site)} />
     <meta property="og:url" content={new URL(path, Astro.site)} />
@@ -61,7 +69,7 @@ const links = [
             </a>
           ))}
         </nav>
-        <a class="btn primary headcta" href="/for-ai-robotics/#enquiry">
+        <a class="btn primary headcta" href="/contact/#dataset">
           <span class="wide-cta">Discuss a dataset</span>
           <span class="short-cta">Enquire</span>
         </a>
@@ -106,7 +114,7 @@ const links = [
             {label}
           </a>
         ))}
-        <a class="btn primary" href="/for-ai-robotics/#enquiry">
+        <a class="btn primary" href="/contact/#dataset">
           Discuss a dataset
         </a>
       </nav>
@@ -126,12 +134,12 @@ const links = [
           {links.filter(([label]) => label !== "Privacy").map(([label,url]) => <a href={url}>{label}</a>)}
         </nav>
         <nav aria-label="Policies and rights"><h2>Policies &amp; rights</h2>
-          <a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of service</a><a href="/refunds/">Refund policy</a>
+          <a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of service</a>
           <a href="/cookies/#cookie-choices" id="cookie-page-link">Cookie policy &amp; choices</a>
           <a href="/data-requests/">Request data deletion</a>
         </nav>
       </div>
-      <div class="wrap footer-colophon"><a href="/about/#business-details">Business details</a><a href="/credits/">Credits &amp; licences</a></div>
+      <div class="wrap footer-colophon"><a href="/about/#business-details">Business details</a></div>
     </footer>
     <script>
       const footer = document.querySelector(".field-footer")!;

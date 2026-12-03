@@ -2,6 +2,7 @@
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/submit") return submitForm(request);
     if (url.pathname === "/api/rights")
       return handleRights(request, env, endpoint(env));
     if (url.pathname.startsWith("/api/enquiry"))

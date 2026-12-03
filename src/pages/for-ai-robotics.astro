@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Intro from "../components/PageIntro.astro";
-import Form from "../components/Enquiry.astro";
+
 ---
 
 <Base
@@ -13,7 +13,7 @@ import Form from "../components/Enquiry.astro";
     title="Start with the task."
     description="Which action does your model need to understand? Define the environment, camera viewpoint and labels with us before committing to a collection."
   >
-    <a class="btn primary" href="#enquiry">
+    <a class="btn primary" href="/contact/#dataset">
       Prepare a dataset brief
     </a>
   </Intro>
@@ -40,5 +40,5 @@ import Form from "../components/Enquiry.astro";
       </p>
     </article>
   </div>
-  <Form kind="buyer" />
+  <div class="wrap closing" id="enquiry"><a class="btn primary" href="/contact/#dataset">Open dataset enquiry</a></div>
 </Base>

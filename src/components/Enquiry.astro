@@ -5,30 +5,9 @@ interface Props {
   kind: "buyer" | "partner" | "general";
 }
 const { kind } = Astro.props;
-const heading = {
-  buyer: "Dataset enquiry",
-  partner: "Site partnership enquiry",
-  general: "Contact the team",
-}[kind];
 const industryNames = industries.map((s) => s.name);
 ---
 
-<section class="band" id="enquiry">
-  <div class="wrap section editorial">
-    <aside>
-      <span class="index">
-        <i></i> Enquiries
-      </span>
-      <h2>{heading}.</h2>
-      <p>
-        {kind === "partner"
-          ? "Describe a task in broad terms. Please leave out worker names, proprietary processes and sensitive site details."
-          : "Tell us enough to understand your question. Please leave out confidential material and personal details about anyone else."}
-      </p>
-      <a class="text-link" href="/privacy/">
-        How we handle enquiries
-      </a>
-    </aside>
     <DeliveryForm title={{buyer: "Dataset Enquiry", partner: "Site Partnership", general: "General Contact"}[kind]}>
       <div class="form-grid">
         <label>
@@ -155,5 +134,3 @@ const industryNames = industries.map((s) => s.name);
         {{buyer: "Send dataset enquiry", partner: "Request enquiry", general: "Send message"}[kind]}
       </button>
     </DeliveryForm>
-  </div>
-</section>

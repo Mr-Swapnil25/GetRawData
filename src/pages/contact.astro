@@ -2,30 +2,38 @@
 import Base from "../layouts/Base.astro";
 import Intro from "../components/PageIntro.astro";
 import Form from "../components/Enquiry.astro";
+const enquiries = [
+  {id:"dataset",kind:"buyer",title:"Dataset enquiry",description:"Tell us about the tasks, environments and data your research needs.",art:"capture-rig.svg"},
+  {id:"partnership",kind:"partner",title:"Site partnership",description:"Propose a factory, workshop or repeatable task for a field study.",art:"inspection.svg"},
+  {id:"general",kind:"general",title:"General contact",description:"Ask the team a question or start a conversation.",art:"assembly.svg"},
+] as const;
 ---
-
-<Base
-  title="Contact"
-  description="Get in touch about a dataset, a site partnership or a question about data responsibility."
->
-  <Intro
-    section="Contact"
-    title="Get in touch."
-    description="For research briefs, use the buyer form. For factory or workshop partnerships, tell us about your site. For other questions, use the enquiry below."
-  >
-    <div class="actions">
-      <a class="btn outline" href="/for-ai-robotics/#enquiry">
-        Buyer enquiry
-      </a>
-      <a class="btn outline" href="/become-a-data-partner/#enquiry">
-        Partner enquiry
-      </a>
-    </div>
-  </Intro>
-  <div class="wrap">
-    <a class="text-link" href="/data-requests/">
-      Access, correct or delete enquiry data
-    </a>
+<Base title="Contact" description="Contact GetRawData about a dataset, site partnership or general question.">
+  <Intro section="Contact" title="Start a conversation." description="Choose the enquiry that fits your question." />
+  <div class="wrap enquiries" id="enquiry">
+    {enquiries.map(item => <details id={item.id}>
+      <summary><span class="title">{item.title}</span><span class="indicator" aria-hidden="true"></span>
+        <span class="preview"><span><img src={'/art/'+item.art} alt="" width="110" height="66" />{item.description}</span></span>
+      </summary>
+      <div class="entry"><Form kind={item.kind}/></div>
+    </details>)}
   </div>
-  <Form kind="general" />
 </Base>
+<style>
+.enquiries{padding-bottom:clamp(48px,7vw,100px)}
+details{border:1px solid var(--line);margin:0 0 12px;padding:0;background:var(--paper)}
+summary{display:grid;grid-template-columns:1fr auto;align-items:center;padding:18px clamp(16px,3vw,38px);cursor:pointer;list-style:none;color:var(--ink-teal)}
+summary::-webkit-details-marker{display:none}
+.title{font:400 clamp(1.6rem,3vw,2.35rem)/1.15 var(--serif)}
+.indicator::after{content:"+";font-size:1.6rem}
+details[open] .indicator::after{content:"−"}
+.preview{grid-column:1/-1;display:grid;grid-template-rows:0fr}
+.preview>span{overflow:hidden;display:flex;align-items:center;gap:16px}.preview img{object-fit:contain;max-width:25%;mix-blend-mode:multiply}
+summary:is(:hover,:focus-visible) .preview,details[open] .preview{grid-template-rows:1fr}
+@media(prefers-reduced-motion:no-preference){.preview{transition:grid-template-rows .25s ease}}
+.entry{padding:8px clamp(16px,3vw,38px) 24px;border-top:1px solid var(--line)}
+</style>
+<script>
+ function reveal(){const id=location.hash.slice(1);const row=document.getElementById(id==="enquiry"?"general":id);if(row instanceof HTMLDetailsElement){row.open=true;row.scrollIntoView({block:"start"});}}
+ reveal();window.addEventListener("hashchange",reveal);
+</script>

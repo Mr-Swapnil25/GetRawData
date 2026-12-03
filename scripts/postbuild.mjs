@@ -10,6 +10,7 @@ const mime = {
   svg: "image/svg+xml",
   gif: "image/gif",
   png: "image/png",
+  ico: "image/x-icon",
   webp: "image/webp",
   json: "application/json; charset=utf-8",
   woff: "font/woff",
@@ -38,10 +39,11 @@ const pages = Object.keys(assets)
   .sort();
 const sitemap =
   '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-  pages.map((p) => "<url><loc>" + site + p + "</loc></url>").join("") +
+  pages.filter((p) => !["/thank-you/", "/submission-help/"].includes(p)).map((p) => "<url><loc>" + site + p + "</loc></url>").join("") +
   "</urlset>";
 for (const [file, content] of Object.entries({
   "sitemap.xml": sitemap,
+  "llm.txt": await fs.readFile("public/llms.txt", "utf8"),
   "robots.txt": "User-agent: *\nAllow: /\nSitemap: " + site + "/sitemap.xml\n",
 })) {
   await fs.writeFile("build/" + file, content);
@@ -89,7 +91,7 @@ const rights = await fs.readFile("src/lib/rights.mjs", "utf8");
 const worker = await fs.readFile("scripts/serve-assets.mjs", "utf8");
 await fs.writeFile(
   "dist/server/index.js",
-  lib +
+  (await fs.readFile("src/lib/submit.mjs", "utf8")) + "\n" + lib +
     "\n" +
     rights +
     "\nconst assets=" +
