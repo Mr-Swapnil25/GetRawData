@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="30" height="640" viewBox="0 0 30 640">
+  <defs>
+    <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".7" fill="#163a32"/>
+    </pattern>
+  </defs>
+  <g fill="none" stroke="#163a32" stroke-width=".8">
+    <path d="M5 36v60m0-60h9m-9 10h4m-4 10h4m-4 10h7m-7 10h4m-4 10h4m-4 10h9"/>
+    <path d="M7 282h16m-8-8v16"/>
+    <circle cx="15" cy="282" r="4"/>
+    <path d="M5 490v-24l12-12h10"/>
+  </g>
+  <path fill="url(#dots)" d="M3 515h22v28H3z"/>
+  <text x="3" y="111" font-family="monospace" font-size="7" fill="#163a32">0–6</text>
+</svg>
