@@ -82,7 +82,7 @@ WCAG 2.2 AA target. Semantic landmarks, one H1/page, visible focus, keyboard-ope
 | Mono figure labels, margin notes | Glassmorphism, neon glow, floating blobs |
 | One WebGL scene with static twin | Permanent 60fps particles behind text |
 | Honest placeholder labelled "Illustrative" | Stock logos / "Trusted by" with no customers |
-| "We are building our first partnerships" | "Partnered with leading manufacturers" |
+| "GetRawData is a sole proprietorship registered in India" | "Partnered with leading manufacturers" |
 | Stock-looking worker photos | Any identifiable worker/factory image without release |
 
 ## Approved field notebook edition, 24 November 2026

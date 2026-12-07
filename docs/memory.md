@@ -2,7 +2,7 @@
 
 ## Current website
 
-GetRawData is a pre-registration, founder-operated industrial data project in West Bengal. The 17-page Astro build keeps the established paper, green ink, editorial typography and technical figure frame. Hosting is configured in .openai/hosting.json. Connection of the public domain is a separate launch step.
+GetRawData is a sole proprietorship registered in India and based in West Bengal. The 17-page Astro build keeps the established paper, green ink, editorial typography and technical figure frame. Hosting is configured in .openai/hosting.json. Connection of the public domain is a separate launch step.
 
 The homepage has four study plates covering an operator, capture rig, hand–object interaction and inspection. A visitor can compare a physical action with a downloadable, illustrative JSON annotation on Methodology. Below the hero sketch, a dark teal ‘Follow one action’ callout points to the sample annotation. Anime.js draws its arrow once and draws the caption line on manual plate changes. Both marks appear fully drawn when reduced motion is enabled. The Industries map shows the whole of India, highlights West Bengal and lets visitors explore three proposed research locations. Map sources and licences are on Credits. These examples do not establish factory access or dataset availability.
 
