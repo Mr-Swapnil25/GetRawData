@@ -1,0 +1,34 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="Contributor waitlist" description="Join GetRawData to hear about opportunities to record first-person videos or label actions in footage.">
+  <section class="wrap register">
+    <div class="intro">
+      <h1>Join the <em>waitlist</em></h1>
+      <p>Want to record everyday tasks or label what happens in a video? Tell us what you enjoy doing. We’ll contact you when there’s a relevant opportunity.</p>
+      <img src="/art/capture-rig.svg" width="640" height="420" alt="Technical illustration of a head-mounted capture rig."/>
+    </div>
+    <form method="post" action="/api/submit">
+      <h2>Register your interest</h2>
+      <input type="hidden" name="_subject" value="[Form: Contributor Waitlist]"/>
+      <input class="trap" name="_honey" tabindex="-1" aria-hidden="true" autocomplete="off"/>
+      <label>Email address<input type="email" name="email" autocomplete="email" required maxlength="254"/></label>
+      <label>Phone number (optional)<input type="tel" name="phone" autocomplete="tel" maxlength="40"/></label>
+      <label>What work or hobby would you like to contribute?<textarea name="message" rows="2" required maxlength="500" placeholder="For example, filming repairs, cooking or labelling videos."></textarea></label>
+      <label class="permit"><input name="consent" type="checkbox" value="yes" required/> <span>GetRawData may contact me about contributor opportunities. <a href="/privacy/">Privacy policy</a></span></label>
+      <button class="btn primary" type="submit">Join the waitlist</button>
+    </form>
+  </section>
+</Base>
+<style>
+.register{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,7vw,100px);align-items:start;padding-block:clamp(40px,7vw,90px)}
+h1{font:400 clamp(3.3rem,6vw,6rem)/.99 var(--serif);letter-spacing:-.04em}
+.intro p{margin-top:20px;max-width:46ch}.intro img{display:block;width:min(75%,330px);height:auto;mix-blend-mode:multiply}
+form{border:1px solid var(--line);padding:clamp(18px,3vw,38px);display:grid;gap:16px;background:var(--paper)}h2{font:400 2.1rem/1.1 var(--serif)}
+form {
+  border-radius: 18px;
+  box-shadow: 5px 8px 0 var(--paper-edge);
+}
+label{display:grid;gap:5px}.permit{display:flex;gap:10px;align-items:baseline}.permit input{width:auto}.trap{position:absolute;left:-10000px}button{justify-self:start}
+@media(max-width:740px){.register{grid-template-columns:1fr}.intro img{display:none}.intro a{display:inline-block;margin-top:12px}}
+</style>
