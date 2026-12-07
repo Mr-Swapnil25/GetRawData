@@ -178,5 +178,10 @@ const links = [
         if (e.matches && dialog.open) dialog.close();
       });
     </script>
+    <script>
+      if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+        import("../lib/scroll-reveals");
+      }
+    </script>
   </body>
 </html>
