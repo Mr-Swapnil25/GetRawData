@@ -1,5 +1,0 @@
-{
-  "extends": "expo/tsconfig.base",
-  "compilerOptions": {"strict": true, "lib": ["ES2022", "DOM", "DOM.Iterable"], "noEmit": true},
-  "include": ["app/**/*.tsx", "src/**/*.ts", "src/**/*.tsx"]
-}
