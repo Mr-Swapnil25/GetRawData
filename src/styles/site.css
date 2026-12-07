@@ -1,6 +1,8 @@
 /* Hallmark: custom | GetRawData field notebook | editorial | locked docs/design.md */
 /* Critique: fine drawing detail needs quiet surfaces and a generous figure area. */
 :root {
+  --copper: #B66A42;
+  --copper-ink: #884c2e;
   --paper: #f4efe4;
   --paper-shade: #eae3d2;
   --paper-edge: #d9d0ba;
@@ -216,8 +218,24 @@ header {
   color: var(--light);
   background: var(--ink-teal);
 }
-.primary:hover {
-  background: var(--ink-teal-deep);
+.btn.primary {
+  position: relative;
+  transition: background-color .24s ease, border-color .24s ease,
+    box-shadow .24s ease, transform .24s ease;
+}
+.btn.primary:is(:hover, :focus-visible):not(:disabled) {
+  background-color: var(--copper);
+  border-color: var(--copper);
+  color: #111812;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 9px -3px rgb(22 58 50 / 28%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn.primary,
+  .btn.primary:is(:hover, :focus-visible):not(:disabled) {
+    transition: none;
+    transform: none;
+  }
 }
 .outline {
   background: transparent;
@@ -1103,3 +1121,43 @@ button, .btn, .plainicon, .mobile-trigger, .paperbtn { border-radius: 7px; }
 @media (prefers-reduced-motion:no-preference) { .ruled .expand { transition:grid-template-rows .24s ease; } }
 
 :is(button, .btn, [role="button"]):is(:link, :visited, :hover, :focus, :active), button { text-decoration: none; }
+
+/* Copper indexes the notebook's sections and figure annotations. */
+main .index,
+.study .fig-no {
+  color: var(--copper-ink);
+}
+main .index i,
+.study .reticle::after {
+  background: var(--copper);
+}
+.study .reticle {
+  border-color: var(--copper);
+}
+.study .caption-leader {
+  stroke: var(--copper);
+}
+main .text-link:is(:hover, :focus-visible) {
+  color: var(--copper-ink);
+}
+
+/* Keep the calibration marks inside the page gutters. */
+main#content {
+  position: relative;
+}
+main#content::before,
+main#content::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  width: min(24px, 2vw);
+  pointer-events: none;
+  opacity: .055;
+  background: url("/field-margin.svg") left top / 100% auto repeat-y;
+}
+main#content::before { left: 2px; }
+main#content::after { right: 2px; background-position-y: 220px; }
+@media (max-width: 650px) {
+  main#content::before { width: 8px; background-size: 17px 440px; }
+  main#content::after { display: none; }
+}
