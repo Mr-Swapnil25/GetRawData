@@ -1,0 +1,86 @@
+.grd-camera {
+  --cam-paper: #f4efe4;
+  --cam-ink: #0f4c4a;
+  --cam-deep: #0a3433;
+  --cam-line: #bdc8bf;
+  --cam-label: #565858;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  background: var(--cam-paper);
+  color: #3a3d3f;
+  overflow: auto;
+  overscroll-behavior: contain;
+  font-family: 'Instrument Sans', Arial, sans-serif;
+  line-height: 1.45;
+}
+.grd-camera * { box-sizing: border-box; }
+.grd-camera button, .grd-camera input { font: inherit; }
+.grd-camera button { cursor: pointer; }
+.grd-camera button:disabled { cursor: default; opacity: .6; }
+.grd-camera :focus-visible { outline: 2px solid #a8482c; outline-offset: 3px; }
+.grd-camera-live :focus-visible { outline-color: #f4efe4; }
+.grd-camera-bar {
+  width: 100%; flex: 0 0 auto; min-height: 70px; display: flex; align-items: center; gap: 12px;
+  padding: max(8px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));
+  border-bottom: 1px solid var(--cam-line); color: var(--cam-ink);
+}
+.grd-camera-bar > div { flex: 1; min-width: 0; }
+.grd-camera-bar strong { display: block; font-weight: 600; line-height: 1.25; }
+.grd-camera-bar .grd-camera-back { width: 48px; height: 48px; flex: 0 0 auto; color: inherit; padding: 0; display: grid; place-items: center; background: none; border: none; }
+.grd-camera-label, .grd-camera-meta, .grd-camera-readout, .grd-camera-time {
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+  font-variant-numeric: tabular-nums;
+}
+.grd-camera-label { font-size: .75rem; }
+.grd-camera-sheet { width: min(100%, 32rem); margin: auto; padding: 28px max(20px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
+.grd-camera-titlemark { width: 56px; height: 56px; display: grid; place-items: center; color: var(--cam-ink); background: #eae3d2; border: 1px solid var(--cam-line); }
+.grd-camera-sheet h1 { font: 400 2.25rem/1.1 'Instrument Serif', Georgia, serif; letter-spacing: -.02em; margin: 20px 0 10px; color: var(--cam-ink); }
+.grd-camera-sheet p { margin: 8px 0 16px; }
+.grd-camera-sheet ol { padding-left: 23px; }
+.grd-camera-sheet li { padding: 4px 0; }
+.grd-camera-facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; padding: 14px 0; border-block: 1px solid var(--cam-line); margin: 20px 0; font-size: .94rem; }
+.grd-camera-facts span { color: var(--cam-label); }
+.grd-camera-facts b { text-align: right; font-weight: 600; }
+.grd-camera-primary, .grd-camera-guide, .grd-camera-commit {
+  width: 100%; min-height: 48px; padding: 10px 14px; display: flex; align-items: center; justify-content: center; gap: 10px;
+  border: 1px solid var(--cam-ink); border-radius: 7px; font-weight: 600 !important;
+}
+.grd-camera-primary { background: var(--cam-ink); color: var(--cam-paper); }
+.grd-camera-guide { color: var(--cam-ink); background: transparent; margin: 0 0 10px; }
+.grd-camera-warning { color: #873a25; }
+.grd-camera-live { background: #091211; color: var(--cam-paper); display: grid; grid-template-rows: auto minmax(115px, 1fr) auto; }
+.grd-camera-live .grd-camera-bar { color: var(--cam-paper); background: var(--cam-deep); border-color: #436460; }
+.grd-viewfinder { position: relative; display: grid; place-items: center; min-height: 115px; overflow: hidden; }
+.grd-viewfinder video { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: contain; }
+.grd-framing { position: absolute; inset: 17% 12%; pointer-events: none; }
+.grd-framing i { width: 20px; height: 20px; position: absolute; border: solid #fff; border-width: 0; filter: drop-shadow(0 1px 1px #172120); }
+.grd-framing i:nth-child(1) { left: 0; top: 0; border-left-width: 2px; border-top-width: 2px; }
+.grd-framing i:nth-child(2) { right: 0; top: 0; border-right-width: 2px; border-top-width: 2px; }
+.grd-framing i:nth-child(3) { left: 0; bottom: 0; border-left-width: 2px; border-bottom-width: 2px; }
+.grd-framing i:nth-child(4) { right: 0; bottom: 0; border-right-width: 2px; border-bottom-width: 2px; }
+.grd-countdown, .grd-start-preview { position: relative; background: var(--cam-deep); color: white; border-radius: 7px; padding: 8px 20px; }
+.grd-countdown { font: 400 3rem/1.25 'IBM Plex Mono', monospace; }
+.grd-start-preview { min-height: 48px; border: 1px solid white; }
+.grd-camera-hud {
+  color: var(--cam-paper); background: var(--cam-deep); padding: 12px max(18px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+}
+.grd-hud-status { display: flex; align-items: center; gap: 7px; }
+.grd-camera-time { margin-left: auto; color: #fff; font-size: 1.15rem; }
+.grd-recording-dot, .grd-live-dot { width: 10px; height: 10px; border-radius: 50%; background: #b9d4c6; }
+.grd-recording-dot { background: #efa88b; }
+.grd-camera-meta, .grd-camera-state { margin: 7px 0; color: #e0ebe3; font-size: .82rem; }
+.grd-camera-readout { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: .77rem; margin: 8px 0; }
+.grd-camera-readout b { font-weight: 400; }
+.grd-rear-check { display: flex; align-items: center; gap: 9px; min-height: 48px; font-size: .85rem; }
+.grd-rear-check input { width: 20px; height: 20px; flex: 0 0 auto; accent-color: #b9d4c6; }
+.grd-camera-commit { color: var(--cam-deep); background: var(--cam-paper); border-color: var(--cam-paper); margin-top: 8px; }
+.grd-record-circle, .grd-stop-square { width: 16px; height: 16px; background: #a8482c; border-radius: 50%; }
+.grd-stop-square { border-radius: 2px; }
+@media (orientation: landscape) and (min-width: 540px) {
+  .grd-camera-live { grid-template-columns: minmax(0, 1fr) minmax(220px, 32%); grid-template-rows: auto minmax(0, 1fr); }
+  .grd-camera-live .grd-camera-bar { grid-column: 1 / -1; min-height: 48px; padding-block: max(2px, env(safe-area-inset-top)) 2px; }
+  .grd-camera-hud { overflow-y: auto; padding: 12px max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) 16px; }
+}

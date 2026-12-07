@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "GetRawData Fieldbook",
+    "slug": "getrawdata-fieldbook",
+    "scheme": "getrawdata",
+    "platforms": ["web"],
+    "plugins": ["expo-router"],
+    "web": {"bundler": "metro", "output": "single", "favicon": "./public/assets/icon192.png"}
+  }
+}

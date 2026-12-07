@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "practice-1",
+  "clientSpecId": "fieldbook-practice",
+  "revision": 1,
+  "tasks": [
+    {
+      "key": "precision-assembly",
+      "title": "Precision assembly",
+      "category": "Manufacturing",
+      "description": "Align a small set of parts and fit them together on a clear work surface.",
+      "instructions": [
+        "Use two or three loose, unpowered parts on a stable table.",
+        "Position the camera so both hands and the work surface stay in frame.",
+        "Align and fit the parts together, then set the finished assembly down."
+      ],
+      "countries": [],
+      "duration": {
+        "minMs": 5000,
+        "maxMs": 30000
+      },
+      "qualification": null,
+      "profiles": [
+        {
+          "id": "wide",
+          "width": 1280,
+          "height": 720,
+          "fps": 30,
+          "orientation": "any",
+          "facing": "environment",
+          "mimeTypes": [
+            "video/webm;codecs=vp8",
+            "video/webm",
+            "video/mp4"
+          ]
+        },
+        {
+          "id": "compact",
+          "width": 640,
+          "height": 480,
+          "fps": 30,
+          "orientation": "any",
+          "facing": "environment",
+          "mimeTypes": [
+            "video/webm;codecs=vp8",
+            "video/webm",
+            "video/mp4"
+          ]
+        }
+      ],
+      "consentVersion": "local-practice-1",
+      "reviewRubric": [
+        "hands_visible",
+        "task_complete",
+        "privacy_clear"
+      ]
+    },
+    {
+      "key": "textile-handling",
+      "title": "Textile handling",
+      "category": "Textiles",
+      "description": "Lay out, smooth and fold a piece of fabric in one continuous take.",
+      "instructions": [
+        "Place a clean piece of fabric on a clear table.",
+        "In the landscape sample, check that both hands and the fabric fit in the frame.",
+        "Smooth the fabric, fold it twice, then set it down."
+      ],
+      "countries": [],
+      "duration": {
+        "minMs": 8000,
+        "maxMs": 45000
+      },
+      "qualification": {
+        "minDurationMs": 3000,
+        "maxDurationMs": 10000
+      },
+      "profiles": [
+        {
+          "id": "wide",
+          "width": 1280,
+          "height": 720,
+          "fps": 30,
+          "orientation": "landscape",
+          "facing": "environment",
+          "mimeTypes": [
+            "video/webm;codecs=vp8",
+            "video/webm",
+            "video/mp4"
+          ]
+        },
+        {
+          "id": "compact",
+          "width": 640,
+          "height": 480,
+          "fps": 30,
+          "orientation": "landscape",
+          "facing": "environment",
+          "mimeTypes": [
+            "video/webm;codecs=vp8",
+            "video/webm",
+            "video/mp4"
+          ]
+        }
+      ],
+      "consentVersion": "local-practice-1",
+      "reviewRubric": [
+        "hands_visible",
+        "task_complete",
+        "privacy_clear"
+      ]
+    }
+  ]
+}

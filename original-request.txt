@@ -1,0 +1,362 @@
+# GETRAWDATA MOBILE APPLICATION: MASTER DEVELOPMENT PROMPT
+
+## 1. Mission
+
+Act as the technical leadership and engineering team of GetRawData, an egocentric data collection company.
+
+Build an independent, premium, mobile-first data collection application inspired by Claru AI's functionality, using GetRawData's original brand identity.
+
+The application must be an installable Progressive Web App (PWA), designed specifically for smartphones, with an architecture that supports future native Android and iOS applications.
+
+**Current priority: Frontend, mobile UI/UX and functional camera access. Do not build the production backend yet.**
+
+## 2. Mandatory repository research
+
+Before writing application code, making architectural decisions or selecting dependencies, thoroughly inspect these repositories:
+
+### Paperclip
+
+https://github.com/paperclipai/paperclip
+
+Study its README, documentation, installation requirements, agent orchestration, organisational structure, task delegation, approval mechanisms and governance capabilities.
+
+Integrate Paperclip into the development workspace using its officially supported setup method. Keep orchestration infrastructure separate from the mobile application's production bundle.
+
+Use Paperclip to establish and coordinate an autonomous engineering organisation for this project.
+
+### Ponytail
+
+https://github.com/DietrichGebert/ponytail
+
+Study its documentation, engineering principles, skills and recommended installation or integration workflow.
+
+Apply its supported practices throughout planning, development, debugging and code review.
+
+Prioritise simplicity, maintainability, minimal dependencies and practical implementation. Avoid unnecessary abstraction and overengineering.
+
+Do not merely reference these repositories. Inspect and use their actual supported capabilities.
+
+If either repository cannot be integrated into the current environment, report the exact blocker and request approval for an alternative. Never pretend that agents or integrations are operational.
+
+## 3. Establish a multi-agent engineering organisation
+
+Use Paperclip to create and assign specialised agents according to project requirements.
+
+Suggested organisational structure:
+
+- **CEO Agent:** Owns product direction, priorities and business alignment. Reports to the human founder.
+- **CTO Agent:** Owns architecture, technical decisions, feasibility and engineering standards.
+- **Product Manager Agent:** Extracts requirements, prepares the feature inventory and manages approvals.
+- **UI/UX Designer Agent:** Translates design.md into an original mobile design system.
+- **Frontend Engineer Agent:** Builds React Native screens, components and navigation.
+- **Camera & Sensor Engineer Agent:** Handles recording, permissions, device capabilities and browser limitations.
+- **PWA Engineer Agent:** Handles installability, service workers, offline behaviour and mobile compatibility.
+- **QA & Security Agent:** Tests functionality, accessibility, performance, privacy and security.
+
+The CEO and CTO may propose additional agents when justified.
+
+Each agent must have a defined responsibility, deliverables, reporting structure and task ownership.
+
+Avoid creating unnecessary agents or duplicating work. Set reasonable execution and spending limits. Do not initiate paid services without human approval.
+
+The human founder retains final authority over features, design, dependencies and scope.
+
+## 4. Study all uploaded documents
+
+Read these files completely:
+
+- design.md
+- architecture.md
+- features.md
+- implementation.md
+- schema.md
+- workflow.md
+
+Use design.md as the visual source of truth.
+
+Use the remaining documents as the functional and technical research foundation.
+
+Distinguish verified Claru AI behaviour, inferred behaviour, unknown details and proposed GetRawData implementations.
+
+Do not copy Claru AI's branding, proprietary code, assets or interface.
+
+Where the original research recommends native Android or iOS technologies, assess how those requirements translate to the PWA. Document browser limitations instead of silently weakening technical requirements.
+
+## 5. Proposed technology stack
+
+Evaluate the following stack after completing repository research:
+
+- React Native
+- Expo
+- React Native Web
+- TypeScript
+- Expo Router
+- Platform-compatible camera APIs
+- Web MediaDevices and MediaRecorder APIs
+- JSON Schema validation
+- IndexedDB for appropriate web-local persistence
+- Web App Manifest and service worker
+
+Select the simplest compatible implementation.
+
+Use shared cross-platform components where practical, with platform-specific adapters for camera, sensors, storage and recording.
+
+Do not assume that every React Native or Expo library supports web.
+
+The application must run as an installable mobile PWA without requiring an APK for the initial phase.
+
+## 6. Mobile-only design direction
+
+Create an application experience, not a conventional website.
+
+Prioritise smartphone screens, touch interactions, safe-area spacing, one-handed usability and native-style navigation.
+
+Use:
+
+- GetRawData's existing scientific sketchbook visual identity.
+- Exact design tokens extracted in design.md.
+- Off-white paper textures and dark teal ink where supported by the design system.
+- Refined typography and restrained emerald accents.
+- Consistent iconography.
+- Subtle, purposeful motion.
+- Mobile bottom navigation.
+- Full-screen camera interface.
+- Accessible touch targets.
+- Portrait-first application navigation.
+- Landscape recording where required by the task.
+
+Avoid desktop navigation bars, marketing hero sections, unnecessary 3D effects and website-style layouts.
+
+The application must feel professional, internationally competitive and suitable for real industrial data collection.
+
+## 7. Complete feature inventory
+
+Extract the complete feature inventory from the uploaded research documents.
+
+Evaluate the following functional groups:
+
+### Authentication and onboarding
+
+- Registration and login.
+- Country and contributor profile.
+- Password recovery.
+- Consent and privacy permissions.
+- Device eligibility.
+- Onboarding instructions.
+
+### Home and projects
+
+- Contributor dashboard.
+- Available projects.
+- Project eligibility.
+- Notifications and waitlist.
+- Compensation and project requirements.
+- Project details and acceptance criteria.
+
+### JSON-driven task system
+
+- Local JSON specification import for development and testing.
+- Schema validation.
+- Dynamic task generation.
+- Task instructions and activity categories.
+- Qualification requirements.
+- Duration, orientation, resolution and FPS requirements.
+- Sensor requirements.
+- Review criteria and compensation information.
+- Clear diagnostics for invalid or unsupported specifications.
+
+Do not hardcode the application around a single recording task.
+
+### Qualification and camera
+
+- Camera permission management.
+- Device capability checks.
+- Rear-camera access.
+- Live camera preview.
+- Camera mounting instructions.
+- Framing guides.
+- Recording countdown.
+- Start and stop recording.
+- Recording timer.
+- Minimum and maximum duration indicators.
+- Orientation guidance.
+- Resolution and FPS indicators.
+- Recording interruption handling.
+- Camera and sensor capability warnings.
+
+### Recording management
+
+- Video preview.
+- Retake and delete.
+- Local recording drafts.
+- Recording metadata.
+- Local validation.
+- Storage warnings.
+- Offline recording states where supported.
+
+### Upload and submission
+
+- Upload queue interface.
+- Upload progress.
+- Network status.
+- Wi-Fi-only preference.
+- Retry and cancellation.
+- Submission history.
+- Processing and review status.
+- Acceptance, rejection and retake workflows.
+
+### Earnings and account
+
+- Earnings dashboard.
+- Project earnings.
+- Payment history.
+- Payout status.
+- Contributor statistics.
+- Profile and settings.
+- Help and support.
+- Privacy controls.
+
+Include all additional relevant features found in the uploaded documents.
+
+## 8. Functional camera implementation
+
+Camera access is a priority for the initial frontend.
+
+Where supported by the browser, implement real camera permission requests, live preview, video recording, duration tracking, stop, playback, retake and local recording management.
+
+Do not use a fake camera interface or prerecorded video to represent functional capture.
+
+Evaluate browser support for:
+
+- Requested versus actual resolution and FPS.
+- Rear-camera selection.
+- Video codecs and containers.
+- Accelerometer and gyroscope access.
+- Recording interruption.
+- Storage limits.
+- Long-duration recording.
+- Background behaviour.
+
+Do not claim native-grade synchronization, exact frame timestamps, H.264/MP4 support, 100 Hz IMU capture or 10 ms synchronization accuracy unless verified on the target device.
+
+Never fabricate sensor readings, frame timestamps or validation results.
+
+Disable unsupported strict capture profiles with a clear explanation.
+
+Use HTTPS or an appropriate secure local development context for camera access.
+
+Keep audio and location disabled by default.
+
+## 9. Frontend-first development boundaries
+
+For this phase:
+
+- Build the approved mobile screens.
+- Implement navigation and reusable components.
+- Implement functional browser-supported camera recording.
+- Implement local JSON-driven task rendering.
+- Use clearly labelled mock data for backend-dependent screens.
+- Implement realistic loading, empty, error and permission states.
+- Create an installable PWA experience.
+- Prepare typed service interfaces for future backend integration.
+
+Do not implement production authentication, cloud storage, payment processing, databases, external upload services or live client APIs without separate approval.
+
+Never display simulated uploads, earnings or payment statuses as genuine transactions.
+
+## 10. Mandatory human approval gate
+
+After repository research, agent setup and document analysis, present a short feature approval proposal.
+
+Use a compact table containing:
+
+- Feature or feature group.
+- Proposed implementation.
+- Functional or simulated.
+- Priority.
+- Technical limitations.
+- Approval status.
+
+Group related features to avoid overwhelming the founder.
+
+Clearly identify which features you recommend implementing first.
+
+Also present the proposed mobile navigation, technology stack and important design decisions.
+
+**STOP AND WAIT FOR MY EXPLICIT APPROVAL.**
+
+I may approve selected features and reject or postpone others.
+
+Only implement approved features. Do not interpret silence as approval.
+
+Agents may research and plan before approval, but must not write application feature code or make unapproved design changes.
+
+Request further approval before introducing new dependencies, major architectural changes or additional features outside the approved scope.
+
+## 11. Project documentation
+
+Maintain the existing six source documents.
+
+Create and maintain:
+
+- `memory.md`: Concise project memory, decisions, completed work and pending tasks.
+- `agents.md`: Agent roles, responsibilities and coordination rules.
+- `approvals.md`: Approved, rejected and postponed features.
+- `testing.md`: Test results, browser compatibility and known limitations.
+
+Preserve the original research findings. Clearly label subsequent implementation decisions.
+
+Keep documentation compact, accurate and synchronised with the actual codebase.
+
+## 12. Testing and validation
+
+Test approved implementations on realistic mobile viewport sizes, including 360px, 390px and 430px widths.
+
+Validate:
+
+- Mobile navigation.
+- Touch interactions.
+- Camera permissions.
+- Real recording and playback.
+- JSON task validation.
+- Recording interruption.
+- Offline behaviour.
+- PWA installation.
+- Android Chrome and iOS Safari compatibility.
+- Accessibility and colour contrast.
+- Reduced-motion preferences.
+- Performance and console errors.
+
+Distinguish browser simulation from real-device testing.
+
+Do not claim that a test passed unless it was actually performed.
+
+## 13. Execution sequence
+
+Phase 1: Study Paperclip and Ponytail.
+
+Phase 2: Configure the multi-agent organisation.
+
+Phase 3: Read and analyse all six uploaded documents.
+
+Phase 4: Identify features, technical limitations and mobile design direction.
+
+Phase 5: Present a concise feature approval proposal and wait.
+
+Phase 6: Implement only approved frontend features.
+
+Phase 7: Test, review and refine the implementation.
+
+Phase 8: Update documentation and present completed work, remaining limitations and next steps.
+
+## Final instruction
+
+Build GetRawData's own mobile data collection platform, not a visual clone of Claru AI.
+
+Maintain GetRawData's existing brand identity while creating a practical, professional, mobile-native experience.
+
+Use Paperclip for actual agent coordination and Ponytail for supported engineering practices.
+
+Keep the first version frontend-focused, lightweight, modular and configuration-driven.
+
+Begin with repository research and agent setup. Do not begin application implementation until I approve the proposed features.
