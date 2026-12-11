@@ -3,7 +3,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     // Keep the public HTTP origin out of search indexes even if edge redirects change.
-    if (url.protocol === "http:") {
+        if (url.protocol === "http:" && url.hostname === "getrawdata.xyz") {
       url.protocol = "https:";
       return Response.redirect(url.toString(), 308);
     }
