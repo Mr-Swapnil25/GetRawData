@@ -151,7 +151,10 @@ try {
   );
   for (const route of ["/contact/#dataset", "/contact/#partnership", "/contact/#general", "/data-requests/", "/unsubscribe/"]) {
     await page.goto(base + route);
-    const form = page.locator("form:visible");
+    const formId = new URL(route, base).hash.slice(1);
+    const form = formId ? page.locator(`#${formId} form`) : page.locator("form:visible");
+    assert.equal(await form.count(), 1);
+    assert.ok(await form.isVisible());
     assert.equal(await form.getAttribute("action"), "/api/submit");
     assert.equal(await form.locator('input[type="file"]').count(), 0);
     assert.equal(await form.locator('[name="_next"]').inputValue(), "https://getrawdata.xyz/thank-you/");
