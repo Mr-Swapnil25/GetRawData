@@ -15,6 +15,7 @@ The five HTML forms use FormSubmit and tagged subjects for Zoho Mail. All five f
 ## Verification and launch
 
 The release has 23 automated tests for intake, data rights, consent and model geometry. The responsive browser QA covers 16 routes at 390, 768, 1024 and 1440 pixels, as well as links and automated accessibility scans. The standalone preview requires Node and the built files included in the download.
+The production dependency audit is clean; Astro’s SVGO selector chain is pinned to patched `css-select` 7.0.0 and `css-what` 8.1.0 through scoped npm overrides.
 
 Verify the two proposed mailboxes, test real enquiry receipt and request fulfilment, confirm permissions for real footage, and review the policies for the first client agreement before taking live enquiries or sharing identifiable footage.
 
