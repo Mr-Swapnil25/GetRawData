@@ -33,3 +33,4 @@ The branded tab icon uses the green G-and-arrow on paper, with ICO and Apple tou
 All public forms post to the same-origin submission handler and return to branded confirmation or delivery-help pages.
 Contact groups three public enquiries; privacy and opt-out remain separate. Attribution notices live under Terms. Consent choices appear at the viewport bottom.
 Figure 03 has a copper iron base, matching still, and copper caption.
+The generated robots.txt allows crawling and the sitemap lists HTTPS URLs. The Worker also redirects HTTP requests to HTTPS with a permanent 308; Search Console's older HTTP block still needs a fresh Google crawl to clear.
