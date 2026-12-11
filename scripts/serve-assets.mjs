@@ -2,6 +2,11 @@
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    // Keep the public HTTP origin out of search indexes even if edge redirects change.
+    if (url.protocol === "http:") {
+      url.protocol = "https:";
+      return Response.redirect(url.toString(), 308);
+    }
     if (url.pathname === "/api/submit") return submitForm(request);
     if (url.pathname === "/api/rights")
       return handleRights(request, env, endpoint(env));
